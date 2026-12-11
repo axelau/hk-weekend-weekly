@@ -16,7 +16,11 @@
     --body: 15px;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
   body {
     margin: 0;
     background: var(--bg);
@@ -25,7 +29,8 @@
     line-height: 1.5;
     font-size: var(--body);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
   a { color: var(--ink); text-underline-offset: 2px; }
   a:hover { opacity: 0.6; }
@@ -62,7 +67,7 @@
     margin: 0;
   }
 
-  .toolbar, .stage-wrap, .controls, footer.site {
+  .toolbar, .stage-wrap, footer.site {
     max-width: var(--max);
     margin-left: auto;
     margin-right: auto;
@@ -76,20 +81,6 @@
     padding-top: 14px;
     padding-bottom: 12px;
   }
-  #shuffle {
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    background: #fff;
-    color: #000;
-    border: 1px solid #000;
-    border-radius: 999px;
-    padding: 8px 14px;
-    min-height: 44px;
-    cursor: pointer;
-    flex: 0 0 auto;
-  }
-  #shuffle:active { background: #000; color: #fff; }
   .hint-static {
     margin: 0;
     flex: 1 1 auto;
@@ -107,7 +98,11 @@
     letter-spacing: 0.02em;
   }
 
-  .stage-wrap { padding-top: 4px; padding-bottom: 6px; }
+  .stage-wrap {
+    padding-top: 4px;
+    padding-bottom: 6px;
+    overflow-x: clip;
+  }
   .stage {
     position: relative;
     width: min(400px, 100%);
@@ -154,6 +149,7 @@
     border-bottom: 1px solid #000;
     overflow: hidden;
   }
+  .media.is-empty { background: hsl(0, 0%, 30%); }
   .media img {
     width: 100%;
     height: 100%;
@@ -163,12 +159,6 @@
     -webkit-user-drag: none;
   }
 
-  .typehead {
-    flex: 0 0 auto;
-    background: var(--soft);
-    border-bottom: 4px solid #000;
-    padding: 16px 16px 14px;
-  }
   .body {
     flex: 1 1 auto;
     min-height: 0;
@@ -176,13 +166,13 @@
     overscroll-behavior: auto;
     touch-action: pan-y;
     padding: 14px 16px 16px;
+    background: #fff;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
   }
   .body.can-scroll {
     mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 28px), transparent 100%);
   }
-  .is-photo .body { background: #fff; }
 
   .title {
     margin: 0 0 10px;
@@ -190,12 +180,6 @@
     letter-spacing: -0.02em;
     line-height: 1.2;
     font-size: 1.05rem;
-  }
-  .is-type .title {
-    margin: 0;
-    font-size: clamp(1.45rem, 5vw, 1.85rem);
-    letter-spacing: -0.04em;
-    line-height: 1.12;
   }
   .meta {
     margin: 0 0 6px;
@@ -265,29 +249,6 @@
   .chev-left { border-right: 7px solid currentColor; margin-right: 6px; }
   .stamp .chev { border-top-width: 4px; border-bottom-width: 4px; }
 
-  .controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding-top: 16px;
-    padding-bottom: 4px;
-  }
-  .controls button {
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    background: #fff;
-    color: #000;
-    border: 1px solid #000;
-    border-radius: 999px;
-    min-height: 48px;
-    min-width: 120px;
-    padding: 10px 18px;
-    cursor: pointer;
-  }
-  .controls button:active { background: #000; color: #fff; }
-
   footer.site {
     margin-top: 8px;
     padding-top: 14px;
@@ -320,17 +281,15 @@
     }
   }
   @media (max-width: 600px) {
-    .masthead, .toolbar, .stage-wrap, .controls, footer.site {
+    .masthead, .toolbar, .stage-wrap, footer.site {
       padding-left: 14px;
       padding-right: 14px;
     }
     .wordmark { font-size: 1.85rem; }
-    .controls button { min-width: 0; padding: 10px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .pcard { transition: none !important; }
-    #shuffle:active, .controls button:active { transform: none; }
   }
 </style>
 </head>
@@ -338,20 +297,15 @@
   <header class="masthead">
     <a class="home-link" href="../">← 返回清單</a>
     <h1 class="wordmark">週末去邊好</h1>
-    <p class="period">12/12 六–12/13 日 · 2026-12-07 出稿（香港時間）· 啤牌模式</p>
+    <p class="period">12/12 六–12/13 日 · 2026-12-07</p>
   </header>
   <hr class="rule">
   <div class="toolbar">
-    <button type="button" id="shuffle">洗牌</button>
     <p class="hint-static">左右掃動出牌<span class="kb"> · 左右鍵換牌</span></p>
     <p class="count" id="count" aria-hidden="true">1 / 1</p>
   </div>
   <div class="stage-wrap">
     <div id="stage" class="stage"></div>
-  </div>
-  <div class="controls">
-    <button type="button" id="prev"><span class="chev chev-left" aria-hidden="true"></span>上一張</button>
-    <button type="button" id="next">下一張<span class="chev chev-right" aria-hidden="true"></span></button>
   </div>
   <p id="live" class="sr" aria-live="polite"></p>
   <footer class="site">
@@ -445,36 +399,28 @@
 
   function buildCard(card, offset) {
     const article = document.createElement("article");
-    article.className = "pcard " + (card.image ? "is-photo" : "is-type");
+    article.className = "pcard";
     article.dataset.offset = String(offset);
     article.style.zIndex = String(30 - offset * 10);
     if (offset !== 0) article.setAttribute("aria-hidden", "true");
 
+    const media = document.createElement("div");
+    media.className = "media" + (card.image ? "" : " is-empty");
     if (card.image) {
-      const media = document.createElement("div");
-      media.className = "media";
       const img = document.createElement("img");
       img.src = "../" + card.image.src;
       img.alt = card.image.alt;
       img.draggable = false;
       img.referrerPolicy = "no-referrer";
       media.appendChild(img);
-      article.appendChild(media);
     }
+    article.appendChild(media);
 
-    const head = document.createElement("div");
-    head.className = card.image ? "body" : "typehead";
-    head.appendChild(titleEl(card));
-    if (card.image) {
-      fillFacts(head, card);
-      article.appendChild(head);
-    } else {
-      article.appendChild(head);
-      const body = document.createElement("div");
-      body.className = "body";
-      fillFacts(body, card);
-      article.appendChild(body);
-    }
+    const body = document.createElement("div");
+    body.className = "body";
+    body.appendChild(titleEl(card));
+    fillFacts(body, card);
+    article.appendChild(body);
 
     const nextStamp = document.createElement("div");
     nextStamp.className = "stamp stamp-next";
@@ -690,24 +636,6 @@
     e.preventDefault();
     e.stopPropagation();
   }, true);
-
-  document.getElementById("next").addEventListener("click", function () { fly("left"); });
-  document.getElementById("prev").addEventListener("click", function () { fly("right"); });
-  document.getElementById("shuffle").addEventListener("click", function () {
-    if (exiting || cards.length < 2) return;
-    window.clearTimeout(timer);
-    for (let i = cards.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = cards[i];
-      cards[i] = cards[j];
-      cards[j] = tmp;
-    }
-    index = 0;
-    exiting = null;
-    origin = null;
-    axis = null;
-    render();
-  });
 
   document.addEventListener("keydown", function (e) {
     if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
