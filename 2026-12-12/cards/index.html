@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>週末去邊好｜啤牌模式 · 12/12 六–12/13 日</title>
+<style>
+  :root {
+    --bg: #fff;
+    --ink: #000;
+    --muted: #555;
+    --line: #000;
+    --soft: #f2f2f2;
+    --max: 1240px;
+    --body: 15px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.5;
+    font-size: var(--body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: var(--ink); text-underline-offset: 2px; }
+  a:hover { opacity: 0.6; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+
+  .masthead {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 28px 20px 0;
+  }
+  .home-link {
+    display: inline-block;
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .wordmark {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .period {
+    margin: 10px 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  hr.rule {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+
+  .toolbar, .stage-wrap, .controls, footer.site {
+    max-width: var(--max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+  #shuffle {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 999px;
+    padding: 8px 14px;
+    min-height: 44px;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  #shuffle:active { background: #000; color: #fff; }
+  .hint-static {
+    margin: 0;
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .kb { display: none; }
+  .count {
+    margin: 0;
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .stage-wrap { padding-top: 4px; padding-bottom: 6px; }
+  .stage {
+    position: relative;
+    width: min(400px, 100%);
+    height: min(540px, calc(100vh - 240px));
+    height: min(540px, calc(100dvh - 240px));
+    min-height: 440px;
+    margin: 0 auto;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .pcard {
+    position: absolute;
+    top: 0;
+    right: 14px;
+    left: 14px;
+    bottom: 42px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid #000;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    touch-action: pan-y;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .pcard[data-offset="1"],
+  .pcard[data-offset="2"] {
+    transform-origin: center bottom;
+    pointer-events: none;
+  }
+  .pcard[data-offset="0"] { cursor: grab; }
+  .pcard.is-dragging { cursor: grabbing; }
+  .pcard a { cursor: pointer; -webkit-user-drag: none; }
+
+  .media {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 10;
+    background: var(--soft);
+    border-bottom: 1px solid #000;
+    overflow: hidden;
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+
+  .typehead {
+    flex: 0 0 auto;
+    background: var(--soft);
+    border-bottom: 4px solid #000;
+    padding: 16px 16px 14px;
+  }
+  .body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: auto;
+    touch-action: pan-y;
+    padding: 14px 16px 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .body.can-scroll {
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 28px), transparent 100%);
+  }
+  .is-photo .body { background: #fff; }
+
+  .title {
+    margin: 0 0 10px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-size: 1.05rem;
+  }
+  .is-type .title {
+    margin: 0;
+    font-size: clamp(1.45rem, 5vw, 1.85rem);
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+  }
+  .meta {
+    margin: 0 0 6px;
+    font-size: 0.82rem;
+    color: #333;
+  }
+  .k {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .fee {
+    margin: 8px 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+  .intro {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    color: #222;
+    line-height: 1.55;
+  }
+  a.go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  a.go:hover { opacity: 0.6; }
+
+  .stamp {
+    position: absolute;
+    top: 12px;
+    z-index: 5;
+    pointer-events: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0;
+  }
+  .stamp-next { right: 12px; }
+  .stamp-prev { left: 12px; }
+  .chev {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    vertical-align: middle;
+  }
+  .chev-right { border-left: 7px solid currentColor; margin-left: 6px; }
+  .chev-left { border-right: 7px solid currentColor; margin-right: 6px; }
+  .stamp .chev { border-top-width: 4px; border-bottom-width: 4px; }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 4px;
+  }
+  .controls button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 999px;
+    min-height: 48px;
+    min-width: 120px;
+    padding: 10px 18px;
+    cursor: pointer;
+  }
+  .controls button:active { background: #000; color: #fff; }
+
+  footer.site {
+    margin-top: 8px;
+    padding-top: 14px;
+    padding-bottom: 48px;
+    border-top: 1px solid #ddd;
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+  footer.site p { margin: 0 0 8px; }
+  footer.site p:last-child { margin-bottom: 0; }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (min-width: 800px) {
+    .kb { display: inline; }
+    .stage {
+      width: min(420px, 100%);
+      height: min(600px, calc(100vh - 250px));
+      min-height: 480px;
+    }
+  }
+  @media (max-width: 600px) {
+    .masthead, .toolbar, .stage-wrap, .controls, footer.site {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    .wordmark { font-size: 1.85rem; }
+    .controls button { min-width: 0; padding: 10px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pcard { transition: none !important; }
+    #shuffle:active, .controls button:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <a class="home-link" href="../">← 返回清單</a>
+    <h1 class="wordmark">週末去邊好</h1>
+    <p class="period">12/12 六–12/13 日 · 2026-12-07 出稿（香港時間）· 啤牌模式</p>
+  </header>
+  <hr class="rule">
+  <div class="toolbar">
+    <button type="button" id="shuffle">洗牌</button>
+    <p class="hint-static">左右掃動出牌<span class="kb"> · 左右鍵換牌</span></p>
+    <p class="count" id="count" aria-hidden="true">1 / 1</p>
+  </div>
+  <div class="stage-wrap">
+    <div id="stage" class="stage"></div>
+  </div>
+  <div class="controls">
+    <button type="button" id="prev"><span class="chev chev-left" aria-hidden="true"></span>上一張</button>
+    <button type="button" id="next">下一張<span class="chev chev-right" aria-hidden="true"></span></button>
+  </div>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <footer class="site">
+    <p>向左掃係下一張，向右掃係上一張。撳「活動連結」開網頁，唔會當掃牌。</p>
+    <p>出發前再對官方時間、天氣同入場安排。</p>
+    <p>週末去邊好 · 放假指導員 · Asia/Hong_Kong</p>
+  </footer>
+  <noscript>呢頁要用 JavaScript 先可以滑牌。活動文字仍然喺<a href="../">本期清單</a>。</noscript>
+  <script>
+  const CARDS = [{"title":"第60屆工展會","href":"https://www.hkbpe.com.hk/web/subpage.php?mid=341","image":{"src":"assets/feat-01-hkbpe.jpg","alt":"第60屆工展會"},"time":"每日 11:00–21:00（每日 20:30 停止進場）","place":"銅鑼灣維園","fee":"$10","intro":"廠商會主辦，主題「六十耀工展　邁向新里程」，逾 900 個戶外攤位、11 個主題展區，係本週末最有規模嘅大型戶外食買活動。"},{"title":"旅發局「香港繽紛冬日巡禮」（三區都開，免費睇燈）","href":"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest.html","image":{"src":"assets/feat-02-winterfest.jpg","alt":"旅發局「香港繽紛冬日巡禮」（三區都開，免費睇燈）"},"time":"中環週末 11:00–23:30；尖沙咀光影 18:00–23:00；銅鑼灣光影 18:00–22:00","place":"中環皇后像廣場、尖沙咀文化中心一帶、銅鑼灣利園區","fee":null,"intro":"中環 6 時亮燈，光影每 30 分鐘一輪。置地聖誕市集本週末有開；銅鑼灣市集呢個週末未確認，唔好撲空去搜檔。"},{"title":"西九聖誕 2026","href":"https://www.discoverhongkong.com/tc/events/event.id92482.westk-christmas-2026.html","image":{"src":"assets/feat-03-westk.jpg","alt":"西九聖誕 2026"},"time":"小鎮六日 12:00–23:00；市集（12/11–13）14:00–21:00","place":"西九文化區藝術公園","fee":null,"intro":"12 米聖誕樹同海濱小鎮繼續，想吹海風、逛檔口，呢個最對題。"},{"title":"奧海城「暖笠笠可可市集」","href":"https://www.getreadyhk.com/hong-kong-events/events-exhibitions/item/3863-olympian-city-cozy-cocoa-market-2026","image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城「暖笠笠可可市集」"},"time":"週末約 12:00–21:00（以官方為準）","place":"OC Commons","fee":null,"intro":"報道指近 120 個可可主題美食同文創攤檔，場內有戶外 20 米聖誕樹、巨型 Teddy LuLu 同 6 米貓貓 Cici。"},{"title":"愉景灣 Handmade 聖誕市集 + 意式冬日慶典","href":"https://www.handmadehongkong.com/zh/event/discovery-bay-christmas-market-12th-13th-december-2026/","image":null,"time":"市集六日 11:00–18:00","place":"愉景廣場露天廣場","fee":null,"intro":"手作檔主市集，第三個（亦係今季最後一個）Handmade 週末。同場繼續有意式玻璃燈飾同光影聖誕樹。"},{"title":"第60屆工展會","href":"https://www.hkbpe.com.hk/web/subpage.php?mid=341","image":{"src":"assets/feat-01-hkbpe.jpg","alt":"第60屆工展會"},"time":"六日 11:00–21:00","place":"維園","fee":"$10","intro":"7 時後免費（見上）。"},{"title":"冬日小鎮．中環","href":"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html","image":{"src":"assets/card-ww-central.jpg","alt":"冬日小鎮．中環"},"time":"本週末 11:00–23:30","place":"皇后像廣場","fee":null,"intro":"6 時亮燈，光影 18:00–23:00。"},{"title":"冬日小鎮．尖沙咀","href":"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest.html","image":{"src":"assets/card-ww-tst.jpg","alt":"冬日小鎮．尖沙咀"},"time":"光影 18:00–23:00","place":"文化中心建築群","fee":null,"intro":null},{"title":"冬日小鎮．銅鑼灣","href":"https://konggokhk.com/hong_kong_winterfest_2026_guide/","image":{"src":"assets/card-ww-cwb.jpg","alt":"冬日小鎮．銅鑼灣"},"time":"光影 18:00–22:00；精靈酒吧 17:30–22:00","place":"利園區","fee":null,"intro":"聖誕市集仍待公布指定日期。"},{"title":"西九聖誕 2026","href":"https://www.discoverhongkong.com/tc/events/event.id92482.westk-christmas-2026.html","image":{"src":"assets/feat-03-westk.jpg","alt":"西九聖誕 2026"},"time":"小鎮六日 12:00–23:00；市集 12/11–13 14:00–21:00","place":null,"fee":null,"intro":null},{"title":"利東街「Starry Presents」","href":"https://konggokhk.com/lee_tung_avenue_starry_presents_christmas_2026/","image":null,"time":"10:00–23:00，17:00 亮燈","place":"利東街","fee":null,"intro":"飄雪只六（12/11–12）19:00、19:30、20:00、20:30、21:00，每場約 10 分鐘；日冇飄雪。"},{"title":"尖東「閃爍尖東」燈飾","href":null,"image":null,"time":"報道亮燈約 18:00–23:00","place":"麼地里星光長廊等","fee":null,"intro":null},{"title":"馬會 × 大館「小心意．大眾樂 2026」","href":"https://www.taikwun.hk/zh/whats-on/detail/hkjc-x-tai-kwun-simple-gifts-of-joy-2026/1853","image":{"src":"assets/card-taikwun.jpg","alt":"馬會 × 大館「小心意．大眾樂 2026」"},"time":"08:00–23:00","place":"大館","fee":null,"intro":"12 米聖誕樹、節慶裝置。"},{"title":"玩轉大館馬戲季：《幾何雜耍漫遊》","href":"https://www.taikwun.hk/zh/programme","image":{"src":"assets/card-taikwun.jpg","alt":"玩轉大館馬戲季：《幾何雜耍漫遊》"},"time":"12/11–13","place":"洗衣場石階、監獄操場及賽馬會立方","fee":null,"intro":"免費但要預約，按金 $50（出席後退回）。"},{"title":"愉景灣意式冬日慶典 2026","href":"https://www.visitdiscoverybay.com/tc/whats-hot-event/191","image":null,"time":"11/20–1/3","place":"愉景廣場、愉景北、D’Deck","fee":null,"intro":"六日另有 Handmade 市集同 11:30 免費船。"},{"title":"奧海城 OC Commons 20 米聖誕樹 +「暖笠笠可可市集」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城 OC Commons 20 米聖誕樹 +「暖笠笠可可市集」"},"time":"市集 12/11–13 等指定日（見上）","place":null,"fee":null,"intro":null},{"title":"西沙 GO PARK《HAPPY GO RIDE 冬日歷險村》","href":null,"image":null,"time":"報道約 10:00–22:00","place":"西沙 GO PARK","fee":null,"intro":"戶外木藝聖誕裝置，免費睇；人寵市集要 12/18 先開。"},{"title":"2026浪琴香港國際賽事賽前嘉年華","href":"https://campaigns.hkjc.com/pre-hkir-carnival/ch/","image":{"src":"assets/card-hkjc-carnival.jpg","alt":"2026浪琴香港國際賽事賽前嘉年華"},"time":"只 12/12 13:00–17:30","place":"沙田馬場公眾席","fee":"$198","intro":"成人及 3 歲或以上小童；3 歲以下免費。12/13 同場舉行浪琴香港國際賽事（四場一級賽），入場同賽程以馬會公布為準。"},{"title":"觀塘海濱「緊Art你手」慈善嘉年華","href":"https://ktmss.org.hk/social-media-detail/Carers-Art-Charity-Carnival","image":null,"time":"只 12/13 10:00–17:00","place":"觀塘海濱活動空間 01（海濱道 126 號）","fee":null,"intro":"循道衛理觀塘社會服務處 60 週年照顧者慈善嘉年華；有充氣彈床、工作坊、攤位同表演。"},{"title":"置地聖誕市集（冬日小鎮．中環）","href":null,"image":{"src":"assets/card-ww-central.jpg","alt":"置地聖誕市集（冬日小鎮．中環）"},"time":"本週末 12:00–22:00","place":"中環置地","fee":null,"intro":"11/18–1/3 逢四至日。"},{"title":"西九聖誕市集","href":null,"image":{"src":"assets/feat-03-westk.jpg","alt":"西九聖誕市集"},"time":"本週末 14:00–21:00","place":null,"fee":null,"intro":null},{"title":"愉景灣 Handmade 聖誕市集","href":"https://www.handmadehongkong.com/zh/event/discovery-bay-christmas-market-12th-13th-december-2026/","image":null,"time":"12/12–13 11:00–18:00","place":"愉景廣場","fee":null,"intro":null},{"title":"中港城 × Start from Zero 車尾箱聖誕市集","href":"https://konggokhk.com/china_hong_kong_city_christmas_market_2026/","image":null,"time":"12/11–13、19–20、24–27，六日 14:00–20:00","place":"海豚池平台花園及 2 樓","fee":null,"intro":"報道指逾 100 個品牌，歡迎帶寵物。"},{"title":"奧海城「暖笠笠可可市集」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城「暖笠笠可可市集」"},"time":"週末約 12:00–21:00（以官方為準）","place":null,"fee":null,"intro":null},{"title":"南豐紗廠「Matcha Market 抹茶節」","href":"https://www.u4get.com/2026/12/06/the-mills-matcha-market/","image":null,"time":"12/11–13 13:00–20:00","place":"南豐紗廠六廠一樓","fee":null,"intro":"報道指逾 80 款抹茶甜品及特飲。同場六廠地下六 15:45–16:30 有「編織新聲」六強賽。"},{"title":"黃金海岸 × LOCOLOCO「Santa's 快樂好物市集」","href":"https://www.goldcoast.com.hk/tc/happenings/santas-happiness-lab/","image":{"src":"assets/card-goldcoast.jpg","alt":"黃金海岸 × LOCOLOCO「Santa's 快樂好物市集」"},"time":"12/12–13 12:00–20:00","place":"商場中庭","fee":null,"intro":"日 15:00–17:00 有現場音樂。聖誕老人見面係 12/24–25，唔係呢個週末。"},{"title":"AIRSIDE 聖誕市集／Pixar 聖誕遊樂園","href":"https://konggokhk.com/airside_pixar_christmas_2026/","image":{"src":"assets/card-pixar.jpg","alt":"AIRSIDE 聖誕市集／Pixar 聖誕遊樂園"},"time":"12/11–13 等指定日 12:00–20:00","place":"地下露天廣場","fee":null,"intro":"本週末六、日有面部彩繪；免費汽水試飲只限 12/11（五）。"},{"title":"新城市廣場 Merry Berry 聖誕市集","href":null,"image":{"src":"assets/card-ntp.jpg","alt":"新城市廣場 Merry Berry 聖誕市集"},"time":"每日 11:00–21:00","place":"新城市廣場一期 1 樓東翼","fee":null,"intro":null},{"title":"city'super 歐陸聖誕市集","href":null,"image":null,"time":"每日 10:00–22:00","place":"時代廣場地庫中庭","fee":null,"intro":null},{"title":"MegaBox 小小檔主親子聖誕市集","href":"https://www.megabox.com.hk/monthly_highlight.php?id=1207&lang=tchi&mid=7&type=5","image":{"src":"assets/card-megabox.jpg","alt":"MegaBox 小小檔主親子聖誕市集"},"time":"12/12–13 12:00–19:00","place":"MegaBox L9","fee":null,"intro":null},{"title":"利東街奧比斯愛心禮物店","href":null,"image":null,"time":"12/7–13 12:00–20:00","place":"利東街","fee":null,"intro":"北歐市集已完。"},{"title":"置地廣塲「告羅士打酒店．聖誕傳奇」","href":null,"image":{"src":"assets/card-ww-central.jpg","alt":"置地廣塲「告羅士打酒店．聖誕傳奇」"},"time":"每日約 10:30–19:30","place":"中庭地下","fee":"$80","intro":"廣場免費睇；酒店互動區 12 歲或以上收費，每名付費成人可帶最多 2 名 11 歲或以下兒童。"},{"title":"ifc「Santa’s Christmas Airways 聖誕夢幻航空」","href":null,"image":{"src":"assets/card-ifc.jpg","alt":"ifc「Santa’s Christmas Airways 聖誕夢幻航空」"},"time":"10:30–22:00（沿用上期）","place":null,"fee":null,"intro":null},{"title":"太古廣場／星街「聖誕夜之夢」","href":null,"image":{"src":"assets/card-pacific-place.jpg","alt":"太古廣場／星街「聖誕夜之夢」"},"time":"11/13–1/3","place":"太古廣場／星街","fee":null,"intro":"裝置免費睇；聖誕老人屋／手作坊要票或會員。"},{"title":"太古城中心 Festival of Wonders","href":null,"image":{"src":"assets/card-cityplaza.jpg","alt":"太古城中心 Festival of Wonders"},"time":"週末 11:00–21:00","place":"太古城中心","fee":null,"intro":null},{"title":"新城市廣場「星願水晶殿」","href":null,"image":{"src":"assets/card-ntp.jpg","alt":"新城市廣場「星願水晶殿」"},"time":"10:00–22:00","place":"新城市廣場 1 期 L3 中庭","fee":null,"intro":"戶外燈飾 17:30 起；Sky Garden 音樂噴泉每晚 19:15–21:45 共 6 場。本週末聖誕老人合照要消費滿 $300。"},{"title":"海港城聖誕火車站＋Pingu x LCX","href":null,"image":{"src":"assets/card-harbour-pingu.jpg","alt":"海港城聖誕火車站＋Pingu x LCX"},"time":"LCX 小鎮每日約 10:00–22:00","place":"海港城／LCX","fee":null,"intro":"Pingu 見面會係 12/12（六）：13:30、15:00、16:30，各 30 分鐘，LCX 正門。12/13（日）未見見面會。"},{"title":"Mira Place「Groovy Christmas Town」","href":"https://www.miraplace.com.hk/tc/news/groovy-christmas-town-2026/","image":{"src":"assets/card-mira.jpg","alt":"Mira Place「Groovy Christmas Town」"},"time":"10:00–22:00","place":"中庭","fee":null,"intro":"六 16:00–18:00 有聖誕老人見面；六 Mi+ 會員可免費換 Churros 同香料熱紅酒。"},{"title":"iSQUARE「MEWKY 奇幻聖誕裁縫店」","href":null,"image":null,"time":"報道整理每日約 10:30–22:30","place":null,"fee":null,"intro":"裝置繼續開放；3 樓市集檔期報道只列 11/28–29、12/5–6，本週末未見再有呢個市集。"},{"title":"朗豪坊 × Hello Kitty Bowtiful Christmas","href":null,"image":null,"time":"上期整理每日約 10:30–22:30","place":"4 樓通天廣場","fee":null,"intro":null},{"title":"奧海城「Teddy LuLu 聖誕時光之旅」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城「Teddy LuLu 聖誕時光之旅」"},"time":"11:00–21:00","place":"奧海城 2 期地下中庭","fee":null,"intro":"本週末有免費拍攝；日有見面會。"},{"title":"Pixar｜AIRSIDE 聖誕奇趣之旅","href":"https://www.airside.com.hk/zh-hk/happenings/pixar-airside-holiday-magic","image":{"src":"assets/card-pixar.jpg","alt":"Pixar｜AIRSIDE 聖誕奇趣之旅"},"time":"2 樓中庭及限定店 11:00–21:00；戶外遊樂園 12/11–13 12:00–20:00","place":"AIRSIDE","fee":null,"intro":"地下 6 米樹；戶外遊樂園本週末有。"},{"title":"《香港啫喱物語》@ AIRSIDE GATE33","href":null,"image":null,"time":"週末及假期 11:00–21:00（閉館前 15 分鐘停止進場）","place":"AIRSIDE GATE33 Shop 312","fee":null,"intro":"報道早鳥套票 $50，包門票及「建築啫喱」一件，只限 NF Touch 會員；3 歲或以下免費。"},{"title":"黃埔天地《小王子》80 週年展","href":null,"image":null,"time":"裝置亮燈 17:00–23:00","place":"黃埔號戶外","fee":null,"intro":null},{"title":"MegaBox「聖誕音樂館：璀璨聖誕之旅」","href":"https://www.megabox.com.hk/monthly_highlight.php?id=1207&lang=tchi&mid=7&type=5","image":{"src":"assets/card-megabox.jpg","alt":"MegaBox「聖誕音樂館：璀璨聖誕之旅」"},"time":"L5 12:00–22:00；L18 Mega Sky 週末 11:00–22:00（視天氣）","place":"MegaBox","fee":null,"intro":"本週末另有 L9 兒童市集；聖誕老人見面會唔係呢個週末。"},{"title":"K11 Art Mall「MAKE IT GOLD」費列羅金莎水晶樹","href":"https://hk.k11.com/zh-hk/happenings/make-it-gold-this-christmas-with-ferrero-rocher-at-k11-art-mall","image":{"src":"assets/card-k11-gold.jpg","alt":"K11 Art Mall「MAKE IT GOLD」費列羅金莎水晶樹"},"time":"本週末六、日 14:00–18:00","place":"Piazza 露天廣場","fee":null,"intro":"免費睇樹；本週末六、日 14:00–18:00 有免費金莎朱古力試食，送完即止。"},{"title":"K11 MUSEA 聖誕村／市集","href":null,"image":null,"time":null,"place":null,"fee":null,"intro":"報道指 11 月起已有裝置及迷你市集。本週末溜冰場當未開。"},{"title":"南豐紗廠「SOU・SOU 暖意聖誕」","href":null,"image":null,"time":null,"place":"南豐紗廠","fee":null,"intro":"裝置繼續；京都匠人市集已完，本週末改為抹茶市集。"},{"title":"荃灣 8咪半「Winter Wonderland 歐陸冬日聖誕巡禮」","href":null,"image":null,"time":"12/2–1/3","place":"荃灣 8咪半","fee":null,"intro":"歐陸主題裝置；小豆星人市集要 12/19 先開始。"},{"title":"合和商場「聖誕狂歡彈跳嘉年華」","href":null,"image":null,"time":"報道 11/30–1/7","place":"充氣城堡區","fee":null,"intro":"收費／開放細節出發前再對商場。"},{"title":"MCP 新都城 × wiggle wiggle、MOSTown「聖誕喵想成真」、置富 Malls × TETEUM","href":null,"image":null,"time":null,"place":null,"fee":null,"intro":"裝置檔期跨過本週末（約至 1 月），適合順路睇。"},{"title":"九龍塘又一城《COSMOS》BIGBANG 二十周年媒體展","href":null,"image":null,"time":"11/18–12/27","place":"九龍塘又一城","fee":null,"intro":null},{"title":"香港會議展覽中心","href":null,"image":null,"time":null,"place":"香港會議展覽中心","fee":null,"intro":"本週末未見公眾休閒／美食展；第24屆香港冬日美食節要 12/24 先開。"}];
+
+  const SPRING = "transform 0.36s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.3s ease";
+  const FLY = "transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.24s ease-out";
+  const LOCK = 8;
+  const COMMIT = 82;
+  const FLICK_DIST = 36;
+  const FLICK_V = 0.45;
+
+  const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduce = motionMq.matches;
+  motionMq.addEventListener("change", function () { reduce = motionMq.matches; });
+
+  const stage = document.getElementById("stage");
+  const countEl = document.getElementById("count");
+  const liveEl = document.getElementById("live");
+
+  let cards = CARDS.slice();
+  let index = 0;
+  let origin = null;
+  let axis = null;
+  let drag = { x: 0, y: 0 };
+  let dragging = false;
+  let mouseActive = false;
+  let exiting = null;
+  let timer = 0;
+  let suppressClick = false;
+
+  function titleEl(card) {
+    const h2 = document.createElement("h2");
+    h2.className = "title";
+    h2.textContent = card.title;
+    return h2;
+  }
+
+  function metaRow(label, value) {
+    if (!value) return null;
+    const p = document.createElement("p");
+    p.className = "meta";
+    const k = document.createElement("span");
+    k.className = "k";
+    k.textContent = label;
+    p.append(k, document.createTextNode(value));
+    return p;
+  }
+
+  function fillFacts(parent, card) {
+    const time = metaRow("時間", card.time);
+    const place = metaRow("地點", card.place);
+    if (time) parent.appendChild(time);
+    if (place) parent.appendChild(place);
+    if (card.fee) {
+      const fee = document.createElement("p");
+      fee.className = "fee";
+      fee.textContent = "成人收費：" + card.fee;
+      parent.appendChild(fee);
+    }
+    if (card.intro) {
+      const intro = document.createElement("p");
+      intro.className = "intro";
+      intro.textContent = card.intro;
+      parent.appendChild(intro);
+    }
+    if (card.href) {
+      const link = document.createElement("a");
+      link.className = "go";
+      link.href = card.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.draggable = false;
+      link.textContent = "活動連結";
+      parent.appendChild(link);
+    }
+  }
+
+  function chevron(dir) {
+    const node = document.createElement("span");
+    node.className = "chev chev-" + dir;
+    node.setAttribute("aria-hidden", "true");
+    return node;
+  }
+
+  function buildCard(card, offset) {
+    const article = document.createElement("article");
+    article.className = "pcard " + (card.image ? "is-photo" : "is-type");
+    article.dataset.offset = String(offset);
+    article.style.zIndex = String(30 - offset * 10);
+    if (offset !== 0) article.setAttribute("aria-hidden", "true");
+
+    if (card.image) {
+      const media = document.createElement("div");
+      media.className = "media";
+      const img = document.createElement("img");
+      img.src = "../" + card.image.src;
+      img.alt = card.image.alt;
+      img.draggable = false;
+      img.referrerPolicy = "no-referrer";
+      media.appendChild(img);
+      article.appendChild(media);
+    }
+
+    const head = document.createElement("div");
+    head.className = card.image ? "body" : "typehead";
+    head.appendChild(titleEl(card));
+    if (card.image) {
+      fillFacts(head, card);
+      article.appendChild(head);
+    } else {
+      article.appendChild(head);
+      const body = document.createElement("div");
+      body.className = "body";
+      fillFacts(body, card);
+      article.appendChild(body);
+    }
+
+    const nextStamp = document.createElement("div");
+    nextStamp.className = "stamp stamp-next";
+    nextStamp.setAttribute("aria-hidden", "true");
+    nextStamp.append(document.createTextNode("下一張"), chevron("right"));
+    const prevStamp = document.createElement("div");
+    prevStamp.className = "stamp stamp-prev";
+    prevStamp.setAttribute("aria-hidden", "true");
+    prevStamp.append(chevron("left"), document.createTextNode("上一張"));
+    article.querySelectorAll("a").forEach(function (anchor) { anchor.draggable = false; });
+    article.append(nextStamp, prevStamp);
+    return article;
+  }
+
+  function topCard() {
+    return stage.querySelector('.pcard[data-offset="0"]');
+  }
+
+  function pose(offset) {
+    const progress = exiting ? 1 : Math.min(1, Math.abs(drag.x) / 160);
+    if (offset === 0) {
+      if (exiting === "left") return { transform: "translate3d(-440px, 34px, 0) rotate(-24deg)", opacity: 0 };
+      if (exiting === "right") return { transform: "translate3d(440px, 34px, 0) rotate(24deg)", opacity: 0 };
+      const rot = drag.x * 0.065;
+      return { transform: "translate3d(" + drag.x + "px, " + drag.y + "px, 0) rotate(" + rot + "deg)", opacity: 1 };
+    }
+    if (offset === 1) {
+      const scale = 0.94 + progress * 0.06;
+      const y = 14 - progress * 14;
+      const rot = -2.2 + progress * 2.2;
+      return {
+        transform: "translate3d(0, " + y + "px, 0) scale(" + scale + ") rotate(" + rot + "deg)",
+        opacity: 0.86 + progress * 0.14
+      };
+    }
+    const scale = 0.88 + progress * 0.06;
+    const y = 28 - progress * 14;
+    const rot = 2.4 - progress * 0.2;
+    return {
+      transform: "translate3d(0, " + y + "px, 0) scale(" + scale + ") rotate(" + rot + "deg)",
+      opacity: 0.62 + progress * 0.24
+    };
+  }
+
+  function applyTransforms() {
+    stage.querySelectorAll(".pcard").forEach(function (el) {
+      const offset = Number(el.dataset.offset);
+      const p = pose(offset);
+      el.style.transform = p.transform;
+      el.style.opacity = String(p.opacity);
+      if (offset === 0) {
+        const show = dragging && !exiting;
+        const op = Math.min(1, Math.max(0, (Math.abs(drag.x) - 24) / 70));
+        el.querySelector(".stamp-next").style.opacity = show && drag.x < -24 ? String(op) : "0";
+        el.querySelector(".stamp-prev").style.opacity = show && drag.x > 24 ? String(op) : "0";
+        el.classList.toggle("is-dragging", dragging);
+      }
+    });
+  }
+
+  function armTransitions() {
+    stage.querySelectorAll(".pcard").forEach(function (el) {
+      el.style.transition = reduce ? "none" : (el.dataset.offset === "0" ? "none" : SPRING);
+    });
+  }
+
+  function render() {
+    const n = cards.length;
+    const depth = Math.min(3, n);
+    const frag = document.createDocumentFragment();
+    for (let offset = depth - 1; offset >= 0; offset--) {
+      frag.appendChild(buildCard(cards[(index + offset) % n], offset));
+    }
+    stage.replaceChildren(frag);
+    const top = topCard();
+    if (top) bindTop(top);
+    stage.querySelectorAll(".body").forEach(bindScrollFade);
+    countEl.textContent = (index + 1) + " / " + n;
+    const current = cards[index];
+    liveEl.textContent = current ? ((index + 1) + " / " + n + "，" + current.title) : "";
+    drag = { x: 0, y: 0 };
+    dragging = false;
+    stage.querySelectorAll(".pcard").forEach(function (el) { el.style.transition = "none"; });
+    applyTransforms();
+    if (!reduce) requestAnimationFrame(armTransitions);
+  }
+
+  function bindScrollFade(body) {
+    const update = function () {
+      const more = body.scrollHeight - body.clientHeight - body.scrollTop > 12;
+      body.classList.toggle("can-scroll", more);
+    };
+    body.addEventListener("scroll", update, { passive: true });
+    requestAnimationFrame(update);
+  }
+
+  function step(dir) {
+    const n = cards.length;
+    if (!n) return;
+    index = dir === "left" ? (index + 1) % n : (index - 1 + n) % n;
+    exiting = null;
+    render();
+  }
+
+  function fly(dir) {
+    if (exiting) return;
+    if (reduce) {
+      step(dir);
+      return;
+    }
+    exiting = dir;
+    dragging = false;
+    const top = topCard();
+    if (top) top.style.transition = FLY;
+    stage.querySelectorAll(".pcard").forEach(function (el) {
+      if (el.dataset.offset !== "0") el.style.transition = SPRING;
+    });
+    window.clearTimeout(timer);
+    requestAnimationFrame(applyTransforms);
+    timer = window.setTimeout(function () { step(dir); }, 260);
+  }
+
+  function springBack() {
+    dragging = false;
+    const top = topCard();
+    if (top && !reduce) top.style.transition = SPRING;
+    const back = { x: 0, y: 0 };
+    if (reduce) {
+      drag = back;
+      applyTransforms();
+      return;
+    }
+    requestAnimationFrame(function () {
+      if (origin || exiting) return;
+      drag = back;
+      applyTransforms();
+    });
+  }
+
+  function finishGesture() {
+    if (!origin) return;
+    const elapsed = Math.max(1, Date.now() - origin.time);
+    const speed = Math.abs(drag.x) / elapsed;
+    const horizontal = axis === "horizontal";
+    const commit = horizontal && (Math.abs(drag.x) > COMMIT || (Math.abs(drag.x) > FLICK_DIST && speed > FLICK_V));
+    const dir = drag.x < 0 ? "left" : "right";
+    if (horizontal) {
+      suppressClick = true;
+      window.setTimeout(function () { suppressClick = false; }, 500);
+    }
+    origin = null;
+    axis = null;
+    mouseActive = false;
+    if (commit) fly(dir);
+    else springBack();
+  }
+
+  function pointerDown(x, y) {
+    if (exiting || origin) return;
+    origin = { x: x, y: y, time: Date.now() };
+    axis = null;
+    drag = { x: 0, y: 0 };
+    dragging = false;
+    const top = topCard();
+    if (top) top.style.transition = "none";
+  }
+
+  function pointerMove(x, y, event) {
+    if (!origin || exiting) return;
+    const dx = x - origin.x;
+    const dy = y - origin.y;
+    if (!axis && (Math.abs(dx) > LOCK || Math.abs(dy) > LOCK)) {
+      axis = Math.abs(dx) >= Math.abs(dy) ? "horizontal" : "vertical";
+    }
+    if (axis !== "horizontal") return;
+    dragging = true;
+    if (event && event.cancelable) event.preventDefault();
+    drag = { x: dx, y: dy * 0.28 };
+    applyTransforms();
+  }
+
+  function bindTop(cardEl) {
+    cardEl.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) return;
+      pointerDown(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    cardEl.addEventListener("touchmove", function (e) {
+      if (!e.touches.length) return;
+      pointerMove(e.touches[0].clientX, e.touches[0].clientY, e);
+    }, { passive: false });
+    cardEl.addEventListener("touchend", finishGesture);
+    cardEl.addEventListener("touchcancel", finishGesture);
+    cardEl.addEventListener("mousedown", function (e) {
+      if (e.button !== 0 || exiting) return;
+      if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+      pointerDown(e.clientX, e.clientY);
+      mouseActive = true;
+      if (!e.target.closest("a")) e.preventDefault();
+    });
+  }
+
+  window.addEventListener("mousemove", function (e) {
+    if (!mouseActive) return;
+    pointerMove(e.clientX, e.clientY, e);
+  });
+  window.addEventListener("mouseup", function () {
+    if (!mouseActive) return;
+    finishGesture();
+  });
+  document.addEventListener("click", function (e) {
+    if (!suppressClick) return;
+    if (!e.target.closest(".pcard")) return;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  document.getElementById("next").addEventListener("click", function () { fly("left"); });
+  document.getElementById("prev").addEventListener("click", function () { fly("right"); });
+  document.getElementById("shuffle").addEventListener("click", function () {
+    if (exiting || cards.length < 2) return;
+    window.clearTimeout(timer);
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = cards[i];
+      cards[i] = cards[j];
+      cards[j] = tmp;
+    }
+    index = 0;
+    exiting = null;
+    origin = null;
+    axis = null;
+    render();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.target.closest("input, textarea, select")) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      fly("right");
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      fly("left");
+    }
+  });
+
+  render();
+  </script>
+</body>
+</html>
