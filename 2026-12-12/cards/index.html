@@ -184,47 +184,8 @@
   }
   .is-photo .body { background: #fff; }
 
-  .kicker {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 0 0 8px;
-  }
-  .sec {
-    margin: 0;
-    min-width: 0;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-    font-weight: 600;
-    line-height: 1.35;
-  }
-  .feat-num {
-    margin: 0 0 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-  }
-  .pill {
-    display: inline-block;
-    flex: 0 0 auto;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    padding: 2px 8px;
-    border-radius: 999px;
-    line-height: 1.4;
-    white-space: nowrap;
-  }
-  .pill-free { background: #111; color: #fff; }
-  .pill-ticket { background: #fff; color: #111; border: 1px solid #111; }
-  .pill-mix { background: #f2f2f2; color: #111; border: 1px solid #111; }
-  .pill-report { background: #fff; color: #555; border: 1px solid #bbb; }
-  .is-type .pill-mix { background: #fff; }
-
   .title {
-    margin: 0 0 6px;
+    margin: 0 0 10px;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.2;
@@ -236,30 +197,45 @@
     letter-spacing: -0.04em;
     line-height: 1.12;
   }
-  .title a { text-decoration: none; }
-
-  .when, .place {
-    margin: 0 0 4px;
+  .meta {
+    margin: 0 0 6px;
     font-size: 0.82rem;
     color: #333;
   }
-  .place { color: var(--muted); }
-  .why, .blurb {
-    margin: 0 0 8px;
-    white-space: pre-line;
+  .k {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    color: var(--muted);
   }
-  .why { font-size: 0.92rem; }
-  .blurb {
+  .fee {
+    margin: 8px 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+  .intro {
+    margin: 0 0 14px;
     font-size: 0.8rem;
     color: #222;
     line-height: 1.55;
   }
-  .sources {
-    margin: 8px 0 0;
-    font-size: 0.68rem;
-    color: var(--muted);
+  a.go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
-  .sources a { color: var(--muted); }
+  a.go:hover { opacity: 0.6; }
 
   .stamp {
     position: absolute;
@@ -379,13 +355,13 @@
   </div>
   <p id="live" class="sr" aria-live="polite"></p>
   <footer class="site">
-    <p>向左掃係下一張，向右掃係上一張。點卡上面嘅連結唔會當掃牌。</p>
+    <p>向左掃係下一張，向右掃係上一張。撳「活動連結」開網頁，唔會當掃牌。</p>
     <p>出發前再對官方時間、天氣同入場安排。</p>
     <p>週末去邊好 · 放假指導員 · Asia/Hong_Kong</p>
   </footer>
   <noscript>呢頁要用 JavaScript 先可以滑牌。活動文字仍然喺<a href="../">本期清單</a>。</noscript>
   <script>
-  const CARDS = [{"section":"最推五個","feat":"01","pill":null,"title":"第60屆工展會","href":"https://www.hkbpe.com.hk/web/subpage.php?mid=341","image":{"src":"assets/feat-01-hkbpe.jpg","alt":"第60屆工展會"},"when":null,"place":null,"blurb":null,"why":"\u003cstrong\u003e12/12（六）開幕\u003c/strong\u003e至 1/4，每日 \u003cstrong\u003e11:00–21:00\u003c/strong\u003e（每日 20:30 停止進場）｜銅鑼灣維園｜廠商會主辦，主題「六十耀工展　邁向新里程」，逾 900 個戶外攤位、11 個主題展區，係本週末最有規模嘅大型戶外食買活動。入場 \u003cstrong\u003e$10\u003c/strong\u003e；\u003cstrong\u003e12/11 或之前\u003c/strong\u003e網上早鳥 \u003cstrong\u003e$8\u003c/strong\u003e（AlipayHK、01空間、KKday、Klook、八達通 App、Trip.com 等）；1 米或以下小童、65 歲或以上長者及殘疾人士免費；\u003cstrong\u003e每晚 7 時後免費\u003c/strong\u003e（最後一天 1/4 除外）。現場不設實體門券，只用電子支付入場。開幕日有 AI 機械人表演（\u003ca href=\"https://news.rthk.hk/rthk/ch/component/k2/1880065-20261202.htm\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eRTHK 12/2\u003c/a\u003e）；報道指開幕日限定「鑽禧60福袋」可以「1 蚊」搶鮑魚、靈芝、大閘蟹等限量貨（\u003ca href=\"https://news.hket.com/article/4234691\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e香港經濟日報 12/2\u003c/a\u003e），數量有限，以現場為準。港鐵銅鑼灣站 E 出口或天后站 A2 出口。","sources":null},{"section":"最推五個","feat":"02","pill":null,"title":"旅發局「香港繽紛冬日巡禮」（三區都開，免費睇燈）","href":null,"image":{"src":"assets/feat-02-winterfest.jpg","alt":"旅發局「香港繽紛冬日巡禮」（三區都開，免費睇燈）"},"when":null,"place":null,"blurb":null,"why":"中環皇后像廣場週末 \u003cstrong\u003e11:00–23:30\u003c/strong\u003e（6 時亮燈；光影 \u003cstrong\u003e18:00–23:00\u003c/strong\u003e，每 30 分鐘一輪，\u003ca href=\"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方\u003c/a\u003e）；尖沙咀文化中心一帶光影同樣 \u003cstrong\u003e18:00–23:00\u003c/strong\u003e（\u003ca href=\"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest.html\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e旅發局冬日巡禮總覽\u003c/a\u003e）；銅鑼灣利園區光影 \u003cstrong\u003e18:00–22:00\u003c/strong\u003e，戶外精靈酒吧 \u003cstrong\u003e17:30–22:00\u003c/strong\u003e。中環置地聖誕市集本週末有開（六日 \u003cstrong\u003e12:00–22:00\u003c/strong\u003e）。銅鑼灣聖誕市集仍係「12 月中指定日期、時間待公布」，\u003cstrong\u003e呢個週末未確認有市集，唔好撲空去搜檔\u003c/strong\u003e。\u003ca href=\"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest.html\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e總覽\u003c/a\u003e。銅鑼灣睇完燈可以順路去維園工展會。","sources":null},{"section":"最推五個","feat":"03","pill":null,"title":"西九聖誕 2026","href":"https://www.discoverhongkong.com/tc/events/event.id92482.westk-christmas-2026.html","image":{"src":"assets/feat-03-westk.jpg","alt":"西九聖誕 2026"},"when":null,"place":null,"blurb":null,"why":"聖誕小鎮六日 \u003cstrong\u003e12:00–23:00\u003c/strong\u003e；\u003cstrong\u003e聖誕市集本週末有開\u003c/strong\u003e（12/11–13）\u003cstrong\u003e14:00–21:00\u003c/strong\u003e｜西九文化區藝術公園｜免費。12 米聖誕樹同海濱小鎮繼續，想吹海風、逛檔口，呢個最對題。","sources":null},{"section":"最推五個","feat":"04","pill":null,"title":"奧海城「暖笠笠可可市集」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城「暖笠笠可可市集」"},"when":null,"place":null,"blurb":null,"why":"\u003cstrong\u003e12/11–13\u003c/strong\u003e（本週末就係第一個週末）｜OC Commons｜報道指近 120 個可可主題美食同文創攤檔，場內有號稱九龍區最高嘅戶外 \u003cstrong\u003e20 米聖誕樹\u003c/strong\u003e、巨型 Teddy LuLu 同 6 米貓貓 Cici。週末參考時間約 \u003cstrong\u003e12:00–21:00\u003c/strong\u003e（以官方為準；\u003ca href=\"https://www.getreadyhk.com/hong-kong-events/events-exhibitions/item/3863-olympian-city-cozy-cocoa-market-2026\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eGetReadyHK\u003c/a\u003e／\u003ca href=\"https://www.am730.com.hk/article/1066876\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eam730\u003c/a\u003e）。裝置區同市集一般免費入場。室內「Teddy LuLu 聖誕時光之旅」繼續開放（11:00–21:00）；\u003cstrong\u003e六、日 15:00–18:00\u003c/strong\u003e 有免費專業拍攝送 6R 相；\u003cstrong\u003e日\u003c/strong\u003e另有角色見面會（14:30–15:00、15:30–16:00、16:30–17:00）（\u003ca href=\"https://konggokhk.com/teddy_lulu_olympian_city_christmas_2026/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eKONGGOK 整理\u003c/a\u003e）。","sources":null},{"section":"最推五個","feat":"05","pill":null,"title":"愉景灣 Handmade 聖誕市集 + 意式冬日慶典","href":"https://www.handmadehongkong.com/zh/event/discovery-bay-christmas-market-12th-13th-december-2026/","image":null,"when":null,"place":null,"blurb":null,"why":"市集六日 \u003cstrong\u003e11:00–18:00\u003c/strong\u003e｜愉景廣場露天廣場｜手作檔主市集，第三個（亦係今季最後一個）Handmade 週末。同場繼續有意式玻璃燈飾同光影聖誕樹（至 1/3）。\u003cstrong\u003e六、日 11:30\u003c/strong\u003e 可由中環 3 號碼頭免費搭指定班次渡輪去愉景北（先追蹤 \u003ca href=\"https://www.visitdiscoverybay.com/tc/whats-hot-event/191\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e@visitdiscoverybay\u003c/a\u003e IG／FB，用八達通入閘；單程、先到先得，額滿即止）。想離開市區半日行海、逛手作，呢個最完整。","sources":null},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-mix","text":"免費／要票"},"title":"第60屆工展會","href":"https://www.hkbpe.com.hk/web/subpage.php?mid=341","image":{"src":"assets/feat-01-hkbpe.jpg","alt":"第60屆工展會"},"when":"12/12–1/4","place":"六日 11:00–21:00","blurb":"維園｜$10；7 時後免費（見上）","why":null,"sources":"來源：\u003ca href=\"https://www.hkbpe.com.hk/web/subpage.php?mid=341\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"冬日小鎮．中環","href":"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html","image":{"src":"assets/card-ww-central.jpg","alt":"冬日小鎮．中環"},"when":"11/18–1/5","place":"本週末 11:00–23:30","blurb":"皇后像廣場｜免費；6 時亮燈，光影 18:00–23:00","why":null,"sources":"來源：\u003ca href=\"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":null,"title":"冬日小鎮．尖沙咀","href":null,"image":{"src":"assets/card-ww-tst.jpg","alt":"冬日小鎮．尖沙咀"},"when":"同上檔期","place":"文化中心建築群","blurb":"光影 18:00–23:00（\u003ca href=\"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest.html\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e旅發局總覽\u003c/a\u003e）","why":null,"sources":"來源：\u003ca href=\"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest.html\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e旅發局總覽\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":null,"title":"冬日小鎮．銅鑼灣","href":"https://konggokhk.com/hong_kong_winterfest_2026_guide/","image":{"src":"assets/card-ww-cwb.jpg","alt":"冬日小鎮．銅鑼灣"},"when":"11/27–1/3","place":"利園區","blurb":"光影 18:00–22:00；精靈酒吧 17:30–22:00；聖誕市集仍待公布指定日期","why":null,"sources":"來源：\u003ca href=\"https://konggokhk.com/hong_kong_winterfest_2026_guide/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"西九聖誕 2026","href":"https://www.discoverhongkong.com/tc/events/event.id92482.westk-christmas-2026.html","image":{"src":"assets/feat-03-westk.jpg","alt":"西九聖誕 2026"},"when":"小鎮六日 12:00–23:00；市集 12/11–13 14:00–21:00","place":"免費","blurb":null,"why":null,"sources":"來源：\u003ca href=\"https://www.discoverhongkong.com/tc/events/event.id92482.westk-christmas-2026.html\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"利東街「Starry Presents」","href":null,"image":null,"when":"11/20–1/3","place":"10:00–23:00，17:00 亮燈","blurb":"裝置免費睇；\u003cstrong\u003e飄雪只六\u003c/strong\u003e（12/11–12）19:00、19:30、20:00、20:30、21:00，每場約 10 分鐘；\u003cstrong\u003e日冇飄雪\u003c/strong\u003e。六日中庭有音樂／舞蹈／聖詩表演；12/7–13 有奧比斯香港愛心禮物店 12:00–20:00。北歐市集已完。聖誕老人見面要 12/19 先開始（\u003ca href=\"https://konggokhk.com/lee_tung_avenue_starry_presents_christmas_2026/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eKONGGOK 整理\u003c/a\u003e，出發前再對利東街官方）","why":null,"sources":"報道／導覽：\u003ca href=\"https://konggokhk.com/lee_tung_avenue_starry_presents_christmas_2026/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eKONGGOK 整理\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-report","text":"報道／導覽"},"title":"尖東「閃爍尖東」燈飾","href":null,"image":null,"when":"11/17–1/3","place":"報道亮燈約 18:00–23:00","blurb":"麼地里星光長廊等","why":null,"sources":null},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"馬會 × 大館「小心意．大眾樂 2026」","href":"https://www.taikwun.hk/zh/whats-on/detail/hkjc-x-tai-kwun-simple-gifts-of-joy-2026/1853","image":{"src":"assets/card-taikwun.jpg","alt":"馬會 × 大館「小心意．大眾樂 2026」"},"when":"12/1–1/3 08:00–23:00","place":"12 米聖誕樹、節慶裝置；免費","blurb":null,"why":null,"sources":"來源：\u003ca href=\"https://www.taikwun.hk/zh/whats-on/detail/hkjc-x-tai-kwun-simple-gifts-of-joy-2026/1853\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-mix","text":"免費／要票"},"title":"玩轉大館馬戲季：《幾何雜耍漫遊》","href":null,"image":{"src":"assets/card-taikwun.jpg","alt":"玩轉大館馬戲季：《幾何雜耍漫遊》"},"when":"\u003cstrong\u003e12/11–13\u003c/strong\u003e","place":"洗衣場石階、監獄操場及賽馬會立方","blurb":"免費但要預約，按金 $50（出席後退回）（\u003ca href=\"https://www.taikwun.hk/zh/programme\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e大館節目頁\u003c/a\u003e）","why":null,"sources":"來源：\u003ca href=\"https://www.taikwun.hk/zh/programme\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e大館節目頁\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"愉景灣意式冬日慶典 2026","href":"https://www.visitdiscoverybay.com/tc/whats-hot-event/191","image":null,"when":"11/20–1/3","place":"愉景廣場、愉景北、D’Deck 燈飾；六日另有 Handmade 市集同 11:30 免費船（見上）。廣東歌沙灘歷奇係 12/19–20，未到；聖誕老人見面係 12/25–26","blurb":null,"why":null,"sources":"來源：\u003ca href=\"https://www.visitdiscoverybay.com/tc/whats-hot-event/191\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":null,"title":"奧海城 OC Commons 20 米聖誕樹 +「暖笠笠可可市集」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城 OC Commons 20 米聖誕樹 +「暖笠笠可可市集」"},"when":"市集 12/11–13 等指定日（見上）","place":null,"blurb":null,"why":null,"sources":null},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"西沙 GO PARK《HAPPY GO RIDE 冬日歷險村》","href":null,"image":null,"when":"11/27–1/3","place":"戶外木藝聖誕裝置，報道約 10:00–22:00，免費睇；人寵市集要 \u003cstrong\u003e12/18\u003c/strong\u003e 先開","blurb":null,"why":null,"sources":null},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":{"kind":"pill-mix","text":"免費／要票"},"title":"2026浪琴香港國際賽事賽前嘉年華","href":"https://campaigns.hkjc.com/pre-hkir-carnival/ch/","image":{"src":"assets/card-hkjc-carnival.jpg","alt":"2026浪琴香港國際賽事賽前嘉年華"},"when":"\u003cstrong\u003e只 12/12\u003c/strong\u003e 13:00–17:30","place":"沙田馬場公眾席","blurb":"$198（成人及 3 歲或以上小童；3 歲以下免費）。\u003cstrong\u003e12/13\u003c/strong\u003e 同場舉行浪琴香港國際賽事（四場一級賽），入場同賽程以馬會公布為準","why":null,"sources":"來源：\u003ca href=\"https://campaigns.hkjc.com/pre-hkir-carnival/ch/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"完整清單｜海濱／節慶／大型戶外","feat":null,"pill":null,"title":"觀塘海濱「緊Art你手」慈善嘉年華","href":null,"image":null,"when":"\u003cstrong\u003e只 12/13\u003c/strong\u003e 10:00–17:00","place":"觀塘海濱活動空間 01（海濱道 126 號）","blurb":"循道衛理觀塘社會服務處 60 週年照顧者慈善嘉年華；有充氣彈床、工作坊、攤位同表演。遊戲券／捐款見\u003ca href=\"https://ktmss.org.hk/social-media-detail/Carers-Art-Charity-Carnival\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e活動頁\u003c/a\u003e","why":null,"sources":"來源：\u003ca href=\"https://ktmss.org.hk/social-media-detail/Carers-Art-Charity-Carnival\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e活動頁\u003c/a\u003e"},{"section":"市集","feat":null,"pill":null,"title":"置地聖誕市集（冬日小鎮．中環）","href":null,"image":{"src":"assets/card-ww-central.jpg","alt":"置地聖誕市集（冬日小鎮．中環）"},"when":"11/18–1/3 逢四至日；本週末 \u003cstrong\u003e12:00–22:00\u003c/strong\u003e","place":null,"blurb":null,"why":null,"sources":null},{"section":"市集","feat":null,"pill":null,"title":"西九聖誕市集","href":null,"image":{"src":"assets/feat-03-westk.jpg","alt":"西九聖誕市集"},"when":null,"place":null,"blurb":"見上；本週末 14:00–21:00","why":null,"sources":null},{"section":"市集","feat":null,"pill":null,"title":"愉景灣 Handmade 聖誕市集","href":"https://www.handmadehongkong.com/zh/event/discovery-bay-christmas-market-12th-13th-december-2026/","image":null,"when":"12/12–13 11:00–18:00","place":"愉景廣場","blurb":null,"why":null,"sources":"來源：\u003ca href=\"https://www.handmadehongkong.com/zh/event/discovery-bay-christmas-market-12th-13th-december-2026/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"市集","feat":null,"pill":{"kind":"pill-report","text":"報道／導覽"},"title":"中港城 × Start from Zero 車尾箱聖誕市集","href":null,"image":null,"when":"\u003cstrong\u003e12/11–13\u003c/strong\u003e、19–20、24–27","place":"六日 \u003cstrong\u003e14:00–20:00\u003c/strong\u003e","blurb":"海豚池平台花園及 2 樓｜報道指逾 100 個品牌，歡迎帶寵物（\u003ca href=\"https://konggokhk.com/china_hong_kong_city_christmas_market_2026/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eKONGGOK\u003c/a\u003e）","why":null,"sources":"報道／導覽：\u003ca href=\"https://konggokhk.com/china_hong_kong_city_christmas_market_2026/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eKONGGOK\u003c/a\u003e"},{"section":"市集","feat":null,"pill":null,"title":"奧海城「暖笠笠可可市集」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城「暖笠笠可可市集」"},"when":"12/11–13 等；週末約 12:00–21:00（以官方為準）","place":null,"blurb":null,"why":null,"sources":null},{"section":"市集","feat":null,"pill":{"kind":"pill-report","text":"報道／導覽"},"title":"南豐紗廠「Matcha Market 抹茶節」","href":null,"image":null,"when":"\u003cstrong\u003e12/11–13\u003c/strong\u003e \u003cstrong\u003e13:00–20:00\u003c/strong\u003e","place":"六廠一樓","blurb":"報道指逾 80 款抹茶甜品及特飲（\u003ca href=\"https://www.u4get.com/2026/12/06/the-mills-matcha-market/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eU4Get\u003c/a\u003e／\u003ca href=\"https://www.am730.com.hk/article/1067136\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eam730\u003c/a\u003e）。同場六廠地下 \u003cstrong\u003e六 15:45–16:30\u003c/strong\u003e 有「編織新聲」六強賽（\u003ca href=\"https://www.themills.com.hk/event/%e7%b7%a8%e7%b9%94%e7%94%9f%e6%b4%bb%e7%af%802026-%e7%b7%a8%e7%b9%94%e6%96%b0%e8%81%b2-weweave-new-voices/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方\u003c/a\u003e）","why":null,"sources":"來源：\u003ca href=\"https://www.themills.com.hk/event/%e7%b7%a8%e7%b9%94%e7%94%9f%e6%b4%bb%e7%af%802026-%e7%b7%a8%e7%b9%94%e6%96%b0%e8%81%b2-weweave-new-voices/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方\u003c/a\u003e　報道／導覽：\u003ca href=\"https://www.u4get.com/2026/12/06/the-mills-matcha-market/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eU4Get\u003c/a\u003e · \u003ca href=\"https://www.am730.com.hk/article/1067136\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eam730\u003c/a\u003e"},{"section":"市集","feat":null,"pill":null,"title":"黃金海岸 × LOCOLOCO「Santa's 快樂好物市集」","href":"https://www.goldcoast.com.hk/tc/happenings/santas-happiness-lab/","image":{"src":"assets/card-goldcoast.jpg","alt":"黃金海岸 × LOCOLOCO「Santa's 快樂好物市集」"},"when":"12/12–13 12:00–20:00","place":"商場中庭；\u003cstrong\u003e日 15:00–17:00\u003c/strong\u003e 有現場音樂。聖誕老人見面係 12/24–25，唔係呢個週末","blurb":null,"why":null,"sources":"來源：\u003ca href=\"https://www.goldcoast.com.hk/tc/happenings/santas-happiness-lab/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"市集","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"AIRSIDE 聖誕市集／Pixar 聖誕遊樂園","href":null,"image":{"src":"assets/card-pixar.jpg","alt":"AIRSIDE 聖誕市集／Pixar 聖誕遊樂園"},"when":"\u003cstrong\u003e12/11–13\u003c/strong\u003e 等指定日 \u003cstrong\u003e12:00–20:00\u003c/strong\u003e","place":"地下露天廣場","blurb":"免費入場；本週末六、日有面部彩繪；免費汽水試飲只限 12/11（五）。現場音樂要 12/19 先開始（\u003ca href=\"https://konggokhk.com/airside_pixar_christmas_2026/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eKONGGOK\u003c/a\u003e）","why":null,"sources":"報道／導覽：\u003ca href=\"https://konggokhk.com/airside_pixar_christmas_2026/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eKONGGOK\u003c/a\u003e"},{"section":"市集","feat":null,"pill":null,"title":"新城市廣場 Merry Berry 聖誕市集","href":null,"image":{"src":"assets/card-ntp.jpg","alt":"新城市廣場 Merry Berry 聖誕市集"},"when":"12/7–1/3 每日 \u003cstrong\u003e11:00–21:00\u003c/strong\u003e","place":"一期 1 樓東翼","blurb":null,"why":null,"sources":null},{"section":"市集","feat":null,"pill":null,"title":"city'super 歐陸聖誕市集","href":null,"image":null,"when":"11/27–12/27 每日 10:00–22:00","place":"時代廣場地庫中庭（沿用上期已核對檔期）","blurb":null,"why":null,"sources":null},{"section":"市集","feat":null,"pill":null,"title":"MegaBox 小小檔主親子聖誕市集","href":"https://www.megabox.com.hk/monthly_highlight.php?id=1207&lang=tchi&mid=7&type=5","image":{"src":"assets/card-megabox.jpg","alt":"MegaBox 小小檔主親子聖誕市集"},"when":"12/12–13 12:00–19:00","place":"L9","blurb":null,"why":null,"sources":"來源：\u003ca href=\"https://www.megabox.com.hk/monthly_highlight.php?id=1207&amp;lang=tchi&amp;mid=7&amp;type=5\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"市集","feat":null,"pill":null,"title":"利東街奧比斯愛心禮物店","href":null,"image":null,"when":"12/7–13 12:00–20:00（北歐市集已完）","place":null,"blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-mix","text":"免費／要票"},"title":"置地廣塲「告羅士打酒店．聖誕傳奇」","href":null,"image":{"src":"assets/card-ww-central.jpg","alt":"置地廣塲「告羅士打酒店．聖誕傳奇」"},"when":"11/20–1/3 每日約 10:30–19:30","place":"中庭地下","blurb":"廣場免費睇；酒店互動區上期整理 12 歲或以上 $80（每名付費成人可帶最多 2 名 11 歲或以下兒童），出發前再對官方","why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"ifc「Santa’s Christmas Airways 聖誕夢幻航空」","href":null,"image":{"src":"assets/card-ifc.jpg","alt":"ifc「Santa’s Christmas Airways 聖誕夢幻航空」"},"when":"11/20–1/1 10:30–22:00（沿用上期）","place":null,"blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-mix","text":"免費／要票"},"title":"太古廣場／星街「聖誕夜之夢」","href":null,"image":{"src":"assets/card-pacific-place.jpg","alt":"太古廣場／星街「聖誕夜之夢」"},"when":"11/13–1/3","place":"裝置免費睇；聖誕老人屋／手作坊要票或會員","blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"太古城中心 Festival of Wonders","href":null,"image":{"src":"assets/card-cityplaza.jpg","alt":"太古城中心 Festival of Wonders"},"when":"11/12–1/3","place":"週末 11:00–21:00","blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-mix","text":"免費／要票"},"title":"新城市廣場「星願水晶殿」","href":null,"image":{"src":"assets/card-ntp.jpg","alt":"新城市廣場「星願水晶殿」"},"when":"11/25–1/3 10:00–22:00","place":"1 期 L3 中庭；戶外燈飾 17:30 起；Sky Garden 音樂噴泉每晚 19:15–21:45 共 6 場（免費）。\u003cstrong\u003e本週末六、日 14:00–20:00\u003c/strong\u003e 有聖誕老人合照（消費滿 $300）；\u003cstrong\u003e六\u003c/strong\u003e另有燭光音樂會（報道：電子消費滿 $800／$1,200 換企位／座位，以商場最新公布為準）","blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"海港城聖誕火車站＋Pingu x LCX","href":null,"image":{"src":"assets/card-harbour-pingu.jpg","alt":"海港城聖誕火車站＋Pingu x LCX"},"when":"11/19–1/3；LCX 小鎮每日約 10:00–22:00。\u003cstrong\u003ePingu 見面會係 12/12（六）\u003c/strong\u003e：13:30、15:00、16:30，各 30 分鐘，LCX 正門。12/13（日）未見見面會","place":null,"blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"Mira Place「Groovy Christmas Town」","href":"https://www.miraplace.com.hk/tc/news/groovy-christmas-town-2026/","image":{"src":"assets/card-mira.jpg","alt":"Mira Place「Groovy Christmas Town」"},"when":"11/10–1/3 10:00–22:00","place":"中庭","blurb":"\u003cstrong\u003e六 16:00–18:00\u003c/strong\u003e 有聖誕老人見面（G/F 大堂及 B1 中庭）；\u003cstrong\u003e六\u003c/strong\u003e Mi+ 會員可免費換 Churros 同香料熱紅酒（名額有限，期內每人一次）","why":null,"sources":"來源：\u003ca href=\"https://www.miraplace.com.hk/tc/news/groovy-christmas-town-2026/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-report","text":"報道／導覽"},"title":"iSQUARE「MEWKY 奇幻聖誕裁縫店」","href":null,"image":null,"when":"11/14–1/3","place":"報道整理每日約 10:30–22:30","blurb":"裝置繼續開放；3 樓市集檔期報道只列 11/28–29、12/5–6，\u003cstrong\u003e本週末未見再有呢個市集\u003c/strong\u003e","why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-report","text":"報道／導覽"},"title":"朗豪坊 × Hello Kitty Bowtiful Christmas","href":null,"image":null,"when":"11/28–1/10","place":"4 樓通天廣場","blurb":"上期整理每日約 10:30–22:30","why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"奧海城「Teddy LuLu 聖誕時光之旅」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城「Teddy LuLu 聖誕時光之旅」"},"when":"11/14–1/3 11:00–21:00","place":"2 期地下中庭","blurb":"本週末有免費拍攝；\u003cstrong\u003e日\u003c/strong\u003e有見面會（見上）","why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"Pixar｜AIRSIDE 聖誕奇趣之旅","href":"https://www.airside.com.hk/zh-hk/happenings/pixar-airside-holiday-magic","image":{"src":"assets/card-pixar.jpg","alt":"Pixar｜AIRSIDE 聖誕奇趣之旅"},"when":"11/13–1/3","place":"2 樓中庭及限定店 11:00–21:00，地下 6 米樹；\u003cstrong\u003e戶外遊樂園本週末有\u003c/strong\u003e（12/11–13 12:00–20:00）","blurb":null,"why":null,"sources":"來源：\u003ca href=\"https://www.airside.com.hk/zh-hk/happenings/pixar-airside-holiday-magic\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-mix","text":"免費／要票"},"title":"《香港啫喱物語》@ AIRSIDE GATE33","href":null,"image":null,"when":"\u003cstrong\u003e12/11–2027/3/3\u003c/strong\u003e","place":"Shop 312","blurb":"週末及假期 \u003cstrong\u003e11:00–21:00\u003c/strong\u003e（閉館前 15 分鐘停止進場）。報道早鳥套票 $50（包門票及「建築啫喱」一件），只限 NF Touch 會員、須預先買指定時段電子票；3 歲或以下免費","why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-report","text":"報道／導覽"},"title":"黃埔天地《小王子》80 週年展","href":null,"image":null,"when":"11/20–1/3","place":"黃埔號戶外","blurb":"上期整理裝置亮燈 17:00–23:00","why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"MegaBox「聖誕音樂館：璀璨聖誕之旅」","href":"https://www.megabox.com.hk/monthly_highlight.php?id=1207&lang=tchi&mid=7&type=5","image":{"src":"assets/card-megabox.jpg","alt":"MegaBox「聖誕音樂館：璀璨聖誕之旅」"},"when":"11/23–1/3","place":"L5 12:00–22:00；L18 Mega Sky 週末 11:00–22:00（視天氣）","blurb":"本週末另有 L9 兒童市集；\u003cstrong\u003e聖誕老人見面會唔係呢個週末\u003c/strong\u003e（下一次官方列 12/19–20）","why":null,"sources":"來源：\u003ca href=\"https://www.megabox.com.hk/monthly_highlight.php?id=1207&amp;lang=tchi&amp;mid=7&amp;type=5\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-free","text":"免費"},"title":"K11 Art Mall「MAKE IT GOLD」費列羅金莎水晶樹","href":"https://hk.k11.com/zh-hk/happenings/make-it-gold-this-christmas-with-ferrero-rocher-at-k11-art-mall","image":{"src":"assets/card-k11-gold.jpg","alt":"K11 Art Mall「MAKE IT GOLD」費列羅金莎水晶樹"},"when":"11/24–1/2","place":"Piazza 露天廣場","blurb":"免費睇樹；\u003cstrong\u003e本週末六、日 14:00–18:00\u003c/strong\u003e 有免費金莎朱古力試食，送完即止","why":null,"sources":"來源：\u003ca href=\"https://hk.k11.com/zh-hk/happenings/make-it-gold-this-christmas-with-ferrero-rocher-at-k11-art-mall\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e官方／活動頁\u003c/a\u003e"},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-report","text":"報道／導覽"},"title":"K11 MUSEA 聖誕村／市集","href":null,"image":null,"when":"報道指 11 月起已有裝置及迷你市集。上期整理旋轉木馬由 12/8 起、\u003cstrong\u003e溜冰場 12/14 先到\u003c/strong\u003e；本週末溜冰場當未開，出發前再對 K11 MUSEA 活動頁","place":null,"blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"南豐紗廠「SOU・SOU 暖意聖誕」","href":null,"image":null,"when":"裝置繼續；京都匠人市集已完，本週末改為抹茶市集","place":null,"blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"荃灣 8咪半「Winter Wonderland 歐陸冬日聖誕巡禮」","href":null,"image":null,"when":"12/2–1/3","place":"歐陸主題裝置；\u003cstrong\u003e小豆星人市集要 12/19 先開始\u003c/strong\u003e","blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":{"kind":"pill-report","text":"報道／導覽"},"title":"合和商場「聖誕狂歡彈跳嘉年華」","href":null,"image":null,"when":"報道 11/30–1/7","place":"充氣城堡區；收費／開放細節出發前再對商場","blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"MCP 新都城 × wiggle wiggle、MOSTown「聖誕喵想成真」、置富 Malls × TETEUM","href":null,"image":null,"when":"裝置檔期跨過本週末（約至 1 月），適合順路睇","place":null,"blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"九龍塘又一城《COSMOS》BIGBANG 二十周年媒體展","href":null,"image":null,"when":"11/18–12/27","place":null,"blurb":null,"why":null,"sources":null},{"section":"展覽／設計／商場聖誕","feat":null,"pill":null,"title":"香港會議展覽中心","href":null,"image":null,"when":null,"place":null,"blurb":"香港會議展覽中心本週末未見公眾休閒／美食展；第24屆香港冬日美食節要 12/24 先開","why":null,"sources":null}];
+  const CARDS = [{"title":"第60屆工展會","href":"https://www.hkbpe.com.hk/web/subpage.php?mid=341","image":{"src":"assets/feat-01-hkbpe.jpg","alt":"第60屆工展會"},"time":"每日 11:00–21:00（每日 20:30 停止進場）","place":"銅鑼灣維園","fee":"$10","intro":"廠商會主辦，主題「六十耀工展　邁向新里程」，逾 900 個戶外攤位、11 個主題展區，係本週末最有規模嘅大型戶外食買活動。"},{"title":"旅發局「香港繽紛冬日巡禮」（三區都開，免費睇燈）","href":"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest.html","image":{"src":"assets/feat-02-winterfest.jpg","alt":"旅發局「香港繽紛冬日巡禮」（三區都開，免費睇燈）"},"time":"中環週末 11:00–23:30；尖沙咀光影 18:00–23:00；銅鑼灣光影 18:00–22:00","place":"中環皇后像廣場、尖沙咀文化中心一帶、銅鑼灣利園區","fee":null,"intro":"中環 6 時亮燈，光影每 30 分鐘一輪。置地聖誕市集本週末有開；銅鑼灣市集呢個週末未確認，唔好撲空去搜檔。"},{"title":"西九聖誕 2026","href":"https://www.discoverhongkong.com/tc/events/event.id92482.westk-christmas-2026.html","image":{"src":"assets/feat-03-westk.jpg","alt":"西九聖誕 2026"},"time":"小鎮六日 12:00–23:00；市集（12/11–13）14:00–21:00","place":"西九文化區藝術公園","fee":null,"intro":"12 米聖誕樹同海濱小鎮繼續，想吹海風、逛檔口，呢個最對題。"},{"title":"奧海城「暖笠笠可可市集」","href":"https://www.getreadyhk.com/hong-kong-events/events-exhibitions/item/3863-olympian-city-cozy-cocoa-market-2026","image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城「暖笠笠可可市集」"},"time":"週末約 12:00–21:00（以官方為準）","place":"OC Commons","fee":null,"intro":"報道指近 120 個可可主題美食同文創攤檔，場內有戶外 20 米聖誕樹、巨型 Teddy LuLu 同 6 米貓貓 Cici。"},{"title":"愉景灣 Handmade 聖誕市集 + 意式冬日慶典","href":"https://www.handmadehongkong.com/zh/event/discovery-bay-christmas-market-12th-13th-december-2026/","image":null,"time":"市集六日 11:00–18:00","place":"愉景廣場露天廣場","fee":null,"intro":"手作檔主市集，第三個（亦係今季最後一個）Handmade 週末。同場繼續有意式玻璃燈飾同光影聖誕樹。"},{"title":"第60屆工展會","href":"https://www.hkbpe.com.hk/web/subpage.php?mid=341","image":{"src":"assets/feat-01-hkbpe.jpg","alt":"第60屆工展會"},"time":"六日 11:00–21:00","place":"維園","fee":"$10","intro":"7 時後免費（見上）。"},{"title":"冬日小鎮．中環","href":"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html","image":{"src":"assets/card-ww-central.jpg","alt":"冬日小鎮．中環"},"time":"本週末 11:00–23:30","place":"皇后像廣場","fee":null,"intro":"6 時亮燈，光影 18:00–23:00。"},{"title":"冬日小鎮．尖沙咀","href":"https://www.discoverhongkong.com/tc/events/hong-kong-winterfest.html","image":{"src":"assets/card-ww-tst.jpg","alt":"冬日小鎮．尖沙咀"},"time":"光影 18:00–23:00","place":"文化中心建築群","fee":null,"intro":null},{"title":"冬日小鎮．銅鑼灣","href":"https://konggokhk.com/hong_kong_winterfest_2026_guide/","image":{"src":"assets/card-ww-cwb.jpg","alt":"冬日小鎮．銅鑼灣"},"time":"光影 18:00–22:00；精靈酒吧 17:30–22:00","place":"利園區","fee":null,"intro":"聖誕市集仍待公布指定日期。"},{"title":"西九聖誕 2026","href":"https://www.discoverhongkong.com/tc/events/event.id92482.westk-christmas-2026.html","image":{"src":"assets/feat-03-westk.jpg","alt":"西九聖誕 2026"},"time":"小鎮六日 12:00–23:00；市集 12/11–13 14:00–21:00","place":null,"fee":null,"intro":null},{"title":"利東街「Starry Presents」","href":"https://konggokhk.com/lee_tung_avenue_starry_presents_christmas_2026/","image":null,"time":"10:00–23:00，17:00 亮燈","place":"利東街","fee":null,"intro":"飄雪只六（12/11–12）19:00、19:30、20:00、20:30、21:00，每場約 10 分鐘；日冇飄雪。"},{"title":"尖東「閃爍尖東」燈飾","href":null,"image":null,"time":"報道亮燈約 18:00–23:00","place":"麼地里星光長廊等","fee":null,"intro":null},{"title":"馬會 × 大館「小心意．大眾樂 2026」","href":"https://www.taikwun.hk/zh/whats-on/detail/hkjc-x-tai-kwun-simple-gifts-of-joy-2026/1853","image":{"src":"assets/card-taikwun.jpg","alt":"馬會 × 大館「小心意．大眾樂 2026」"},"time":"08:00–23:00","place":"大館","fee":null,"intro":"12 米聖誕樹、節慶裝置。"},{"title":"玩轉大館馬戲季：《幾何雜耍漫遊》","href":"https://www.taikwun.hk/zh/programme","image":{"src":"assets/card-taikwun.jpg","alt":"玩轉大館馬戲季：《幾何雜耍漫遊》"},"time":"12/11–13","place":"洗衣場石階、監獄操場及賽馬會立方","fee":null,"intro":"免費但要預約，按金 $50（出席後退回）。"},{"title":"愉景灣意式冬日慶典 2026","href":"https://www.visitdiscoverybay.com/tc/whats-hot-event/191","image":null,"time":"11/20–1/3","place":"愉景廣場、愉景北、D’Deck","fee":null,"intro":"六日另有 Handmade 市集同 11:30 免費船。"},{"title":"奧海城 OC Commons 20 米聖誕樹 +「暖笠笠可可市集」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城 OC Commons 20 米聖誕樹 +「暖笠笠可可市集」"},"time":"市集 12/11–13 等指定日（見上）","place":null,"fee":null,"intro":null},{"title":"西沙 GO PARK《HAPPY GO RIDE 冬日歷險村》","href":null,"image":null,"time":"報道約 10:00–22:00","place":"西沙 GO PARK","fee":null,"intro":"戶外木藝聖誕裝置，免費睇；人寵市集要 12/18 先開。"},{"title":"2026浪琴香港國際賽事賽前嘉年華","href":"https://campaigns.hkjc.com/pre-hkir-carnival/ch/","image":{"src":"assets/card-hkjc-carnival.jpg","alt":"2026浪琴香港國際賽事賽前嘉年華"},"time":"只 12/12 13:00–17:30","place":"沙田馬場公眾席","fee":"$198","intro":"成人及 3 歲或以上小童；3 歲以下免費。12/13 同場舉行浪琴香港國際賽事（四場一級賽），入場同賽程以馬會公布為準。"},{"title":"觀塘海濱「緊Art你手」慈善嘉年華","href":"https://ktmss.org.hk/social-media-detail/Carers-Art-Charity-Carnival","image":null,"time":"只 12/13 10:00–17:00","place":"觀塘海濱活動空間 01（海濱道 126 號）","fee":null,"intro":"循道衛理觀塘社會服務處 60 週年照顧者慈善嘉年華；有充氣彈床、工作坊、攤位同表演。"},{"title":"置地聖誕市集（冬日小鎮．中環）","href":null,"image":{"src":"assets/card-ww-central.jpg","alt":"置地聖誕市集（冬日小鎮．中環）"},"time":"本週末 12:00–22:00","place":"中環置地","fee":null,"intro":"11/18–1/3 逢四至日。"},{"title":"西九聖誕市集","href":null,"image":{"src":"assets/feat-03-westk.jpg","alt":"西九聖誕市集"},"time":"本週末 14:00–21:00","place":null,"fee":null,"intro":null},{"title":"愉景灣 Handmade 聖誕市集","href":"https://www.handmadehongkong.com/zh/event/discovery-bay-christmas-market-12th-13th-december-2026/","image":null,"time":"12/12–13 11:00–18:00","place":"愉景廣場","fee":null,"intro":null},{"title":"中港城 × Start from Zero 車尾箱聖誕市集","href":"https://konggokhk.com/china_hong_kong_city_christmas_market_2026/","image":null,"time":"12/11–13、19–20、24–27，六日 14:00–20:00","place":"海豚池平台花園及 2 樓","fee":null,"intro":"報道指逾 100 個品牌，歡迎帶寵物。"},{"title":"奧海城「暖笠笠可可市集」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城「暖笠笠可可市集」"},"time":"週末約 12:00–21:00（以官方為準）","place":null,"fee":null,"intro":null},{"title":"南豐紗廠「Matcha Market 抹茶節」","href":"https://www.u4get.com/2026/12/06/the-mills-matcha-market/","image":null,"time":"12/11–13 13:00–20:00","place":"南豐紗廠六廠一樓","fee":null,"intro":"報道指逾 80 款抹茶甜品及特飲。同場六廠地下六 15:45–16:30 有「編織新聲」六強賽。"},{"title":"黃金海岸 × LOCOLOCO「Santa's 快樂好物市集」","href":"https://www.goldcoast.com.hk/tc/happenings/santas-happiness-lab/","image":{"src":"assets/card-goldcoast.jpg","alt":"黃金海岸 × LOCOLOCO「Santa's 快樂好物市集」"},"time":"12/12–13 12:00–20:00","place":"商場中庭","fee":null,"intro":"日 15:00–17:00 有現場音樂。聖誕老人見面係 12/24–25，唔係呢個週末。"},{"title":"AIRSIDE 聖誕市集／Pixar 聖誕遊樂園","href":"https://konggokhk.com/airside_pixar_christmas_2026/","image":{"src":"assets/card-pixar.jpg","alt":"AIRSIDE 聖誕市集／Pixar 聖誕遊樂園"},"time":"12/11–13 等指定日 12:00–20:00","place":"地下露天廣場","fee":null,"intro":"本週末六、日有面部彩繪；免費汽水試飲只限 12/11（五）。"},{"title":"新城市廣場 Merry Berry 聖誕市集","href":null,"image":{"src":"assets/card-ntp.jpg","alt":"新城市廣場 Merry Berry 聖誕市集"},"time":"每日 11:00–21:00","place":"新城市廣場一期 1 樓東翼","fee":null,"intro":null},{"title":"city'super 歐陸聖誕市集","href":null,"image":null,"time":"每日 10:00–22:00","place":"時代廣場地庫中庭","fee":null,"intro":null},{"title":"MegaBox 小小檔主親子聖誕市集","href":"https://www.megabox.com.hk/monthly_highlight.php?id=1207&lang=tchi&mid=7&type=5","image":{"src":"assets/card-megabox.jpg","alt":"MegaBox 小小檔主親子聖誕市集"},"time":"12/12–13 12:00–19:00","place":"MegaBox L9","fee":null,"intro":null},{"title":"利東街奧比斯愛心禮物店","href":null,"image":null,"time":"12/7–13 12:00–20:00","place":"利東街","fee":null,"intro":"北歐市集已完。"},{"title":"置地廣塲「告羅士打酒店．聖誕傳奇」","href":null,"image":{"src":"assets/card-ww-central.jpg","alt":"置地廣塲「告羅士打酒店．聖誕傳奇」"},"time":"每日約 10:30–19:30","place":"中庭地下","fee":"$80","intro":"廣場免費睇；酒店互動區 12 歲或以上收費，每名付費成人可帶最多 2 名 11 歲或以下兒童。"},{"title":"ifc「Santa’s Christmas Airways 聖誕夢幻航空」","href":null,"image":{"src":"assets/card-ifc.jpg","alt":"ifc「Santa’s Christmas Airways 聖誕夢幻航空」"},"time":"10:30–22:00（沿用上期）","place":null,"fee":null,"intro":null},{"title":"太古廣場／星街「聖誕夜之夢」","href":null,"image":{"src":"assets/card-pacific-place.jpg","alt":"太古廣場／星街「聖誕夜之夢」"},"time":"11/13–1/3","place":"太古廣場／星街","fee":null,"intro":"裝置免費睇；聖誕老人屋／手作坊要票或會員。"},{"title":"太古城中心 Festival of Wonders","href":null,"image":{"src":"assets/card-cityplaza.jpg","alt":"太古城中心 Festival of Wonders"},"time":"週末 11:00–21:00","place":"太古城中心","fee":null,"intro":null},{"title":"新城市廣場「星願水晶殿」","href":null,"image":{"src":"assets/card-ntp.jpg","alt":"新城市廣場「星願水晶殿」"},"time":"10:00–22:00","place":"新城市廣場 1 期 L3 中庭","fee":null,"intro":"戶外燈飾 17:30 起；Sky Garden 音樂噴泉每晚 19:15–21:45 共 6 場。本週末聖誕老人合照要消費滿 $300。"},{"title":"海港城聖誕火車站＋Pingu x LCX","href":null,"image":{"src":"assets/card-harbour-pingu.jpg","alt":"海港城聖誕火車站＋Pingu x LCX"},"time":"LCX 小鎮每日約 10:00–22:00","place":"海港城／LCX","fee":null,"intro":"Pingu 見面會係 12/12（六）：13:30、15:00、16:30，各 30 分鐘，LCX 正門。12/13（日）未見見面會。"},{"title":"Mira Place「Groovy Christmas Town」","href":"https://www.miraplace.com.hk/tc/news/groovy-christmas-town-2026/","image":{"src":"assets/card-mira.jpg","alt":"Mira Place「Groovy Christmas Town」"},"time":"10:00–22:00","place":"中庭","fee":null,"intro":"六 16:00–18:00 有聖誕老人見面；六 Mi+ 會員可免費換 Churros 同香料熱紅酒。"},{"title":"iSQUARE「MEWKY 奇幻聖誕裁縫店」","href":null,"image":null,"time":"報道整理每日約 10:30–22:30","place":null,"fee":null,"intro":"裝置繼續開放；3 樓市集檔期報道只列 11/28–29、12/5–6，本週末未見再有呢個市集。"},{"title":"朗豪坊 × Hello Kitty Bowtiful Christmas","href":null,"image":null,"time":"上期整理每日約 10:30–22:30","place":"4 樓通天廣場","fee":null,"intro":null},{"title":"奧海城「Teddy LuLu 聖誕時光之旅」","href":null,"image":{"src":"assets/card-teddy-lulu.jpg","alt":"奧海城「Teddy LuLu 聖誕時光之旅」"},"time":"11:00–21:00","place":"奧海城 2 期地下中庭","fee":null,"intro":"本週末有免費拍攝；日有見面會。"},{"title":"Pixar｜AIRSIDE 聖誕奇趣之旅","href":"https://www.airside.com.hk/zh-hk/happenings/pixar-airside-holiday-magic","image":{"src":"assets/card-pixar.jpg","alt":"Pixar｜AIRSIDE 聖誕奇趣之旅"},"time":"2 樓中庭及限定店 11:00–21:00；戶外遊樂園 12/11–13 12:00–20:00","place":"AIRSIDE","fee":null,"intro":"地下 6 米樹；戶外遊樂園本週末有。"},{"title":"《香港啫喱物語》@ AIRSIDE GATE33","href":null,"image":null,"time":"週末及假期 11:00–21:00（閉館前 15 分鐘停止進場）","place":"AIRSIDE GATE33 Shop 312","fee":null,"intro":"報道早鳥套票 $50，包門票及「建築啫喱」一件，只限 NF Touch 會員；3 歲或以下免費。"},{"title":"黃埔天地《小王子》80 週年展","href":null,"image":null,"time":"裝置亮燈 17:00–23:00","place":"黃埔號戶外","fee":null,"intro":null},{"title":"MegaBox「聖誕音樂館：璀璨聖誕之旅」","href":"https://www.megabox.com.hk/monthly_highlight.php?id=1207&lang=tchi&mid=7&type=5","image":{"src":"assets/card-megabox.jpg","alt":"MegaBox「聖誕音樂館：璀璨聖誕之旅」"},"time":"L5 12:00–22:00；L18 Mega Sky 週末 11:00–22:00（視天氣）","place":"MegaBox","fee":null,"intro":"本週末另有 L9 兒童市集；聖誕老人見面會唔係呢個週末。"},{"title":"K11 Art Mall「MAKE IT GOLD」費列羅金莎水晶樹","href":"https://hk.k11.com/zh-hk/happenings/make-it-gold-this-christmas-with-ferrero-rocher-at-k11-art-mall","image":{"src":"assets/card-k11-gold.jpg","alt":"K11 Art Mall「MAKE IT GOLD」費列羅金莎水晶樹"},"time":"本週末六、日 14:00–18:00","place":"Piazza 露天廣場","fee":null,"intro":"免費睇樹；本週末六、日 14:00–18:00 有免費金莎朱古力試食，送完即止。"},{"title":"K11 MUSEA 聖誕村／市集","href":null,"image":null,"time":null,"place":null,"fee":null,"intro":"報道指 11 月起已有裝置及迷你市集。本週末溜冰場當未開。"},{"title":"南豐紗廠「SOU・SOU 暖意聖誕」","href":null,"image":null,"time":null,"place":"南豐紗廠","fee":null,"intro":"裝置繼續；京都匠人市集已完，本週末改為抹茶市集。"},{"title":"荃灣 8咪半「Winter Wonderland 歐陸冬日聖誕巡禮」","href":null,"image":null,"time":"12/2–1/3","place":"荃灣 8咪半","fee":null,"intro":"歐陸主題裝置；小豆星人市集要 12/19 先開始。"},{"title":"合和商場「聖誕狂歡彈跳嘉年華」","href":null,"image":null,"time":"報道 11/30–1/7","place":"充氣城堡區","fee":null,"intro":"收費／開放細節出發前再對商場。"},{"title":"MCP 新都城 × wiggle wiggle、MOSTown「聖誕喵想成真」、置富 Malls × TETEUM","href":null,"image":null,"time":null,"place":null,"fee":null,"intro":"裝置檔期跨過本週末（約至 1 月），適合順路睇。"},{"title":"九龍塘又一城《COSMOS》BIGBANG 二十周年媒體展","href":null,"image":null,"time":"11/18–12/27","place":"九龍塘又一城","fee":null,"intro":null},{"title":"香港會議展覽中心","href":null,"image":null,"time":null,"place":"香港會議展覽中心","fee":null,"intro":"本週末未見公眾休閒／美食展；第24屆香港冬日美食節要 12/24 先開。"}];
 
   const SPRING = "transform 0.36s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.3s ease";
   const FLY = "transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.24s ease-out";
@@ -413,43 +389,51 @@
   let timer = 0;
   let suppressClick = false;
 
-  function rich(tag, className, html) {
-    const node = document.createElement(tag);
-    node.className = className;
-    node.innerHTML = html;
-    return node;
-  }
-
-  function kicker(card) {
-    const row = document.createElement("div");
-    row.className = "kicker";
-    const sec = document.createElement("p");
-    sec.className = "sec";
-    sec.textContent = card.section;
-    row.appendChild(sec);
-    if (card.pill) {
-      const pill = document.createElement("span");
-      pill.className = "pill " + card.pill.kind;
-      pill.textContent = card.pill.text;
-      row.appendChild(pill);
-    }
-    return row;
-  }
-
   function titleEl(card) {
     const h2 = document.createElement("h2");
     h2.className = "title";
-    if (card.href) {
-      const a = document.createElement("a");
-      a.href = card.href;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = card.title;
-      h2.appendChild(a);
-    } else {
-      h2.textContent = card.title;
-    }
+    h2.textContent = card.title;
     return h2;
+  }
+
+  function metaRow(label, value) {
+    if (!value) return null;
+    const p = document.createElement("p");
+    p.className = "meta";
+    const k = document.createElement("span");
+    k.className = "k";
+    k.textContent = label;
+    p.append(k, document.createTextNode(value));
+    return p;
+  }
+
+  function fillFacts(parent, card) {
+    const time = metaRow("時間", card.time);
+    const place = metaRow("地點", card.place);
+    if (time) parent.appendChild(time);
+    if (place) parent.appendChild(place);
+    if (card.fee) {
+      const fee = document.createElement("p");
+      fee.className = "fee";
+      fee.textContent = "成人收費：" + card.fee;
+      parent.appendChild(fee);
+    }
+    if (card.intro) {
+      const intro = document.createElement("p");
+      intro.className = "intro";
+      intro.textContent = card.intro;
+      parent.appendChild(intro);
+    }
+    if (card.href) {
+      const link = document.createElement("a");
+      link.className = "go";
+      link.href = card.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.draggable = false;
+      link.textContent = "活動連結";
+      parent.appendChild(link);
+    }
   }
 
   function chevron(dir) {
@@ -457,14 +441,6 @@
     node.className = "chev chev-" + dir;
     node.setAttribute("aria-hidden", "true");
     return node;
-  }
-
-  function appendDetails(parent, card) {
-    if (card.when) parent.appendChild(rich("p", "when", card.when));
-    if (card.place) parent.appendChild(rich("p", "place", card.place));
-    if (card.why) parent.appendChild(rich("p", "why", card.why));
-    if (card.blurb) parent.appendChild(rich("p", "blurb", card.blurb));
-    if (card.sources) parent.appendChild(rich("p", "sources", card.sources));
   }
 
   function buildCard(card, offset) {
@@ -488,23 +464,15 @@
 
     const head = document.createElement("div");
     head.className = card.image ? "body" : "typehead";
-    head.appendChild(kicker(card));
-    if (card.feat) {
-      const feat = document.createElement("p");
-      feat.className = "feat-num";
-      feat.textContent = card.feat;
-      head.appendChild(feat);
-    }
     head.appendChild(titleEl(card));
-
     if (card.image) {
-      appendDetails(head, card);
+      fillFacts(head, card);
       article.appendChild(head);
     } else {
       article.appendChild(head);
       const body = document.createElement("div");
       body.className = "body";
-      appendDetails(body, card);
+      fillFacts(body, card);
       article.appendChild(body);
     }
 
