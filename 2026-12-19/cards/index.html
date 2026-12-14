@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>週末去邊好｜啤牌模式 · 12/19 六–12/20 日</title>
+<style>
+  :root {
+    --bg: #fff;
+    --ink: #000;
+    --muted: #555;
+    --line: #000;
+    --soft: #f2f2f2;
+    --max: 1240px;
+    --body: 15px;
+  }
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.5;
+    font-size: var(--body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  a { color: var(--ink); text-underline-offset: 2px; }
+  a:hover { opacity: 0.6; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+
+  .masthead {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 28px 20px 0;
+  }
+  .home-link {
+    display: inline-block;
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .wordmark {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .period {
+    margin: 10px 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  hr.rule {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+
+  .toolbar, .stage-wrap, footer.site {
+    max-width: var(--max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+  .hint-static {
+    margin: 0;
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .kb { display: none; }
+  .count {
+    margin: 0;
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .stage-wrap {
+    padding-top: 4px;
+    padding-bottom: 6px;
+    overflow-x: clip;
+  }
+  .stage {
+    position: relative;
+    width: min(400px, 100%);
+    height: min(540px, calc(100vh - 240px));
+    height: min(540px, calc(100dvh - 240px));
+    min-height: 440px;
+    margin: 0 auto;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .pcard {
+    position: absolute;
+    top: 0;
+    right: 14px;
+    left: 14px;
+    bottom: 42px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid #000;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    touch-action: pan-y;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .pcard[data-offset="1"],
+  .pcard[data-offset="2"] {
+    transform-origin: center bottom;
+    pointer-events: none;
+  }
+  .pcard[data-offset="0"] { cursor: grab; }
+  .pcard.is-dragging { cursor: grabbing; }
+  .pcard a { cursor: pointer; -webkit-user-drag: none; }
+
+  .media {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 10;
+    background: var(--soft);
+    border-bottom: 1px solid #000;
+    overflow: hidden;
+  }
+  .media.is-empty { background: hsl(0, 0%, 30%); }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+
+  .body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: auto;
+    touch-action: pan-y;
+    padding: 14px 16px 16px;
+    background: #fff;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .body.can-scroll {
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 28px), transparent 100%);
+  }
+
+  .title {
+    margin: 0 0 10px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-size: 1.05rem;
+  }
+  .meta {
+    margin: 0 0 6px;
+    font-size: 0.82rem;
+    color: #333;
+  }
+  .k {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .fee {
+    margin: 8px 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+  .intro {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    color: #222;
+    line-height: 1.55;
+  }
+  a.go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  a.go:hover { opacity: 0.6; }
+
+  .stamp {
+    position: absolute;
+    top: 12px;
+    z-index: 5;
+    pointer-events: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0;
+  }
+  .stamp-next { right: 12px; }
+  .stamp-prev { left: 12px; }
+  .chev {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    vertical-align: middle;
+  }
+  .chev-right { border-left: 7px solid currentColor; margin-left: 6px; }
+  .chev-left { border-right: 7px solid currentColor; margin-right: 6px; }
+  .stamp .chev { border-top-width: 4px; border-bottom-width: 4px; }
+
+
+  .seal {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 6;
+    width: 84px;
+    height: 84px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid #111;
+    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px #111;
+    background: #fff;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    transform: rotate(-8deg);
+  }
+  .pcard.has-seal .body { padding-bottom: 92px; }
+
+  footer.site {
+    margin-top: 8px;
+    padding-top: 14px;
+    padding-bottom: 48px;
+    border-top: 1px solid #ddd;
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+  footer.site p { margin: 0 0 8px; }
+  footer.site p:last-child { margin-bottom: 0; }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (min-width: 800px) {
+    .kb { display: inline; }
+    .stage {
+      width: min(420px, 100%);
+      height: min(600px, calc(100vh - 250px));
+      min-height: 480px;
+    }
+  }
+  @media (max-width: 600px) {
+    .masthead, .toolbar, .stage-wrap, footer.site {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    .wordmark { font-size: 1.85rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pcard { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <a class="home-link" href="../">← 返回清單</a>
+    <h1 class="wordmark">週末去邊好</h1>
+    <p class="period">12/19 六–12/20 日 · 2026-12-14</p>
+  </header>
+  <hr class="rule">
+  <div class="toolbar">
+    <p class="hint-static">左右掃動出牌<span class="kb"> · 左右鍵換牌</span></p>
+    <p class="count" id="count" aria-hidden="true">1 / 1</p>
+  </div>
+  <div class="stage-wrap">
+    <div id="stage" class="stage"></div>
+  </div>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <footer class="site">
+    <p>向左掃係下一張，向右掃係上一張。撳「活動連結」開網頁，唔會當掃牌。</p>
+    <p>出發前再對官方時間、天氣同入場安排。</p>
+    <p>週末去邊好 · 放假指導員 · Asia/Hong_Kong</p>
+  </footer>
+  <noscript>呢頁要用 JavaScript 先可以滑牌。活動文字仍然喺<a href="../">本期清單</a>。</noscript>
+  <script>
+  const CARDS = [
+    {
+      "title": "ZA Bank 冬日中環海濱聖誕市集（本週末 12/18 先開）",
+      "href": "https://www.ferry.hk/zh-hk/events/central-winter-star-bazaar-2026",
+      "image": null,
+      "time": "12/18–20、23–27｜六日 13:00–22:00",
+      "place": "中環海濱活動空間（鄰近摩天輪）",
+      "fee": null,
+      "intro": "佔地逾 3 萬平方呎，逾 70 檔，有陳凱琳、唐詩詠等明星／KOL 主理品牌，仲有日、台、星、韓美食同手作。",
+      "stamp": false
+    },
+    {
+      "title": "赤柱廣場「海濱節拍聖誕市集 2026」（本週末 12/18 先開）",
+      "href": "https://www.wenweipo.com/a/202611/15/AP6af8416ae4b028ec0193eca9.html",
+      "image": null,
+      "time": "12/18–20、24–27｜12:00–21:00",
+      "place": "赤柱廣場天幕廣場、公共空間及美利樓",
+      "fee": null,
+      "intro": "逾 100 個美食同文創攤檔，黃昏有 DJ Delta T 同本地音樂單位接力表演。金鐘往赤柱嘅免費穿梭巴士只限 12/24–27，本週末冇；赤柱返金鐘就有。",
+      "stamp": false
+    },
+    {
+      "title": "銅鑼灣聖誕精靈市集＋維園第60屆工展會",
+      "href": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-causeway-bay.html",
+      "image": {
+        "src": "assets/feat-01-hkbpe.jpg",
+        "alt": "銅鑼灣聖誕精靈市集＋維園第60屆工展會"
+      },
+      "time": "精靈市集 12/11–13、18–20、24–27｜12:00–21:00",
+      "place": "銅鑼灣啟超道、恩平道及白沙道",
+      "fee": null,
+      "intro": "近 30 個咖啡店、餐廳同特色小店沿街開檔；晚上 18:00–22:00 有 3D 精靈投影光影。",
+      "stamp": true
+    },
+    {
+      "title": "西九：聖誕市集＋「香港地」巨型充氣嘉年華",
+      "href": "https://www.discoverhongkong.com/tc/events/event.id92482.%E8%A5%BF%E4%B9%9D%E8%81%96%E8%AA%95-2026.html",
+      "image": {
+        "src": "assets/feat-03-westk.jpg",
+        "alt": "西九：聖誕市集＋「香港地」巨型充氣嘉年華"
+      },
+      "time": "西九聖誕市集 12/18–23 每日 14:00–21:00，聖誕小鎮週末 12:00–23:00",
+      "place": "藝術公園海濱草坪",
+      "fee": null,
+      "intro": "免費，有 12 米聖誕樹。12/18 起係標準價 $179 起（18 歲以上黑夜彈跳派對 $199），早鳥 $165 已於 12/17 截止。",
+      "stamp": false
+    },
+    {
+      "title": "愉景灣《廣東歌聖誕沙灘歷奇》CANTO-mas on the Beach（只限 12/19–20）",
+      "href": "https://www.hk-good-times.com/",
+      "image": null,
+      "time": "12:00–21:30",
+      "place": "大白灣沙灘",
+      "fee": null,
+      "intro": "小朋友特務區、陀螺比賽區同市集免費；星空音樂區一般企位 $100；日場親子特務歷奇一小一大 $320；夜間 Silent Disco $200（連一杯飲品）。",
+      "stamp": false
+    },
+    {
+      "title": "第60屆工展會",
+      "href": "https://www.hkbpe.com.hk/web/subpage.php?mid=341",
+      "image": {
+        "src": "assets/feat-01-hkbpe.jpg",
+        "alt": "第60屆工展會"
+      },
+      "time": "12/12–1/4 六日 11:00–21:00",
+      "place": "維園",
+      "fee": "$10",
+      "intro": "7 時後免費（見上）。",
+      "stamp": false
+    },
+    {
+      "title": "冬日小鎮．中環",
+      "href": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html",
+      "image": {
+        "src": "assets/card-ww-central.jpg",
+        "alt": "冬日小鎮．中環"
+      },
+      "time": "11/18–1/5 週末 11:00–23:30",
+      "place": "皇后像廣場",
+      "fee": null,
+      "intro": "22 米聖誕樹 18:00 亮燈，外牆光影 18:00–23:00。",
+      "stamp": false
+    },
+    {
+      "title": "保誠保險香港冬日小鎮．尖沙咀",
+      "href": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.html",
+      "image": {
+        "src": "assets/card-ww-tst.jpg",
+        "alt": "保誠保險香港冬日小鎮．尖沙咀"
+      },
+      "time": "11/18–1/5 光影 18:00–23:00",
+      "place": "文化中心、鐘樓、藝術館、太空館",
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "冬日小鎮．銅鑼灣",
+      "href": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-causeway-bay.html",
+      "image": {
+        "src": "assets/card-ww-cwb.jpg",
+        "alt": "冬日小鎮．銅鑼灣"
+      },
+      "time": "11/27–1/3",
+      "place": "利園區",
+      "fee": null,
+      "intro": "光影 18:00–22:00；精靈酒吧 17:30–22:00；精靈市集本週末有開（見上）。",
+      "stamp": true
+    },
+    {
+      "title": "西九聖誕 2026",
+      "href": "https://www.discoverhongkong.com/tc/events/event.id92482.%E8%A5%BF%E4%B9%9D%E8%81%96%E8%AA%95-2026.html",
+      "image": {
+        "src": "assets/feat-03-westk.jpg",
+        "alt": "西九聖誕 2026"
+      },
+      "time": "小鎮週末 12:00–23:00；市集 12/18–23 14:00–21:00",
+      "place": null,
+      "fee": null,
+      "intro": "免費。",
+      "stamp": false
+    },
+    {
+      "title": "「香港地」巨型充氣嘉年華",
+      "href": "https://www.discoverhongkong.com/tc/events/event.id91522.-%E9%A6%99%E6%B8%AF%E5%9C%B0-%E5%B7%A8%E5%9E%8B%E5%85%85%E6%B0%A3%E5%98%89%E5%B9%B4%E8%8F%AF.html",
+      "image": null,
+      "time": "12/18–1/3",
+      "place": "西九藝術公園大草坪",
+      "fee": null,
+      "intro": "要門票（見上）。",
+      "stamp": false
+    },
+    {
+      "title": "西九竹翠公園《普世平安星光夜》聖誕音樂會暨市集",
+      "href": "https://partnernet.hktb.com/sc/destination/events_festivals/index.html?eventID=92563",
+      "image": null,
+      "time": "12/19–20 14:00–22:30；市集 14:00 開始，音樂會 19:30",
+      "place": null,
+      "fee": null,
+      "intro": "座位門票 $580／$780／$980。",
+      "stamp": false
+    },
+    {
+      "title": "愉景灣《廣東歌聖誕沙灘歷奇》",
+      "href": "https://www.hk-good-times.com/",
+      "image": null,
+      "time": "12/19–20 12:00–21:30",
+      "place": "大白灣沙灘（見上）",
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "愉景灣意式冬日慶典 2026",
+      "href": "https://www.visitdiscoverybay.com/tc/whats-hot-event/191",
+      "image": null,
+      "time": "11/20–1/3",
+      "place": null,
+      "fee": null,
+      "intro": "愉景廣場、愉景北、D'Deck 燈飾；週末 11:30 免費船（見上）。Handmade 市集上個週末已完；可可聖誕村要 12/25–27。",
+      "stamp": false
+    },
+    {
+      "title": "灣仔海濱「Pickle & Chill 嘉年華」",
+      "href": "https://www.champimom.com/posts/%E7%81%A3%E4%BB%94%E6%B5%B7%E6%BF%B1%E5%98%89%E5%B9%B4%E8%8F%AF11%E5%A4%A7%E5%85%8D%E8%B2%BB%E9%AB%94%E9%A9%97",
+      "image": null,
+      "time": "12/18–20 六、日 14:00–21:00",
+      "place": "灣仔水上運動及康樂主題區",
+      "fee": null,
+      "intro": "維港首個水上充氣匹克球場（六、日 13:00–17:00 每節 55 分鐘，5 歲或以上）。免費體驗要先報名，每個名額或每組 $100 可退還按金。",
+      "stamp": false
+    },
+    {
+      "title": "紅磡新海濱「Welcome HOM 嘉年華」",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "12/1–31",
+      "place": "紅磡碼頭旁",
+      "fee": null,
+      "intro": "報道寫海陸聖誕市集全天候開放。DJ TIËSTO 電音派對係 12/18（五），唔係本週末。市集開放時間未見官方列明，出發前再確認。",
+      "stamp": false
+    },
+    {
+      "title": "啟德體育園 Merry Balloon Park 大型 IP 氣球市集",
+      "href": "https://www.kaitaksportspark.com.hk/tc/events-tickets/merry-balloon-hong-kong-2026",
+      "image": null,
+      "time": "12/18–27 10:00–20:00",
+      "place": "東營",
+      "fee": null,
+      "intro": "要門票（Klook，市集門票報道 $40 起）；逾 40 間餐飲文創攤檔、5 個巨型 IP 氣球同 7 米充氣滑梯。氣球巡遊係 12/27，未到。",
+      "stamp": false
+    },
+    {
+      "title": "北角匯 × TomBonia「冬日泡泡聖誕樂園」",
+      "href": "https://www.am730.com.hk/%E7%89%B9%E5%88%8A/1067285/%E5%8C%97%E8%A7%92%E5%8C%AF-x-tombonia-%E5%86%AC%E6%97%A5%E6%B3%A1%E6%B3%A1%E8%81%96%E8%AA%95%E6%A8%82%E5%9C%92-",
+      "image": null,
+      "time": "11/21–1/13 10:00–22:00",
+      "place": "二期對出北角海濱花園",
+      "fee": null,
+      "intro": "4 米高三花貓 Mike 等 6 大打卡場景；一期地下本週末有「好芝味」市集。",
+      "stamp": false
+    },
+    {
+      "title": "利東街「Starry Presents」",
+      "href": "https://konggokhk.com/lee_tung_avenue_starry_presents_christmas_2026/",
+      "image": null,
+      "time": "11/20–1/3 10:00–23:00，17:00 亮燈",
+      "place": null,
+      "fee": null,
+      "intro": "飄雪喺 12/18（五）同 12/19（六） 晚上 19:00、19:30、20:00、20:30、21:00；聖誕老人見面 12/19–20 15:00–18:00（追蹤利東街社交平台免費合照）。",
+      "stamp": false
+    },
+    {
+      "title": "大館「玩轉大館馬戲季 2026」",
+      "href": "https://www.taikwun.hk/zh/whats-on/detail/circus-plays-2026/1855",
+      "image": {
+        "src": "assets/card-taikwun.jpg",
+        "alt": "大館「玩轉大館馬戲季 2026」"
+      },
+      "time": "本週末六、日：《燈光夢裡人》戶外燈光巡遊 14:30–15:00、18:30–19:00（檢閱廣場，免費）；《馬戲木人巷—森川絮語》15:00–15:45、17:30–18:15（洗衣場石階，免費）；《小馬戲大挑戰》12:00–18:00（賽馬會立方，親子 $80／小童 $40／成人 $60）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "馬會 × 大館「小心意．大眾樂 2026」",
+      "href": null,
+      "image": {
+        "src": "assets/card-taikwun.jpg",
+        "alt": "馬會 × 大館「小心意．大眾樂 2026」"
+      },
+      "time": "12/1–1/3 08:00–23:00",
+      "place": null,
+      "fee": null,
+      "intro": "12 米聖誕樹、節慶裝置；免費（沿用上期已核對檔期）。",
+      "stamp": false
+    },
+    {
+      "title": "西沙 GO PARK《HAPPY GO RIDE 冬日歷險村》",
+      "href": null,
+      "image": null,
+      "time": "11/27–1/3",
+      "place": null,
+      "fee": null,
+      "intro": "報道約 10:00–22:00，免費睇（付費遊樂設施除外）；本週末有人寵市集（見下）。",
+      "stamp": false
+    },
+    {
+      "title": "科學園「全萌巨星過聖誕 Furry Tech-mas！」",
+      "href": "https://www.hkstp.org/zh-hk/park-life/news-and-events/events/christmas-2026",
+      "image": null,
+      "time": "12/16–1/3",
+      "place": null,
+      "fee": null,
+      "intro": "巨型寵物主題棋盤遊戲 12/19–20 14:00–18:00（12W 大樓大廣場，須憑遊戲卡：指定消費滿 $300 換）；日 15:00–16:00 有寵物社交禮儀班（指定消費滿 $1,000 換）",
+      "stamp": false
+    },
+    {
+      "title": "馬灣挪亞方舟「職趣童萌派對」",
+      "href": "https://partnernet.hktb.com/tc/destination/events_festivals/index.html?eventID=92682",
+      "image": null,
+      "time": "12/19–1/3 逢六、日及公眾假期 10:00–18:00",
+      "place": null,
+      "fee": "$198",
+      "intro": "成人 $198、小童及長者 $158；報道指官網購票有買 2 送 1。",
+      "stamp": false
+    },
+    {
+      "title": "社區活動",
+      "href": "https://www.jetsotoday.com/red-cross-20261208/",
+      "image": null,
+      "time": "日荃灣沙咀道球場「香港紅十字青少年 70 周年會操嘉年華」（免費；etnet 寫 11:00 開始，Jetso Today 寫 13:00–17:00 並指網上報名 12/8 截止，時間以主辦方為準）；日綠在黃大仙「聖誕熄碳嘉年華」10:00–16:00，免費唔使報名；六、日賽馬會禁毒資訊天地「DIC 無毒聖誕嘉年華」免費",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "ZA Bank 冬日中環海濱聖誕市集",
+      "href": "https://www.ferry.hk/zh-hk/events/central-winter-star-bazaar-2026",
+      "image": null,
+      "time": "12/18–20 13:00–22:00",
+      "place": null,
+      "fee": null,
+      "intro": "免費（見上）。",
+      "stamp": false
+    },
+    {
+      "title": "置地聖誕市集（冬日小鎮．中環）",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": {
+        "src": "assets/card-ww-central.jpg",
+        "alt": "置地聖誕市集（冬日小鎮．中環）"
+      },
+      "time": "11/18–1/3 逢四至日；本週末 12:00–22:00",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "赤柱廣場「海濱節拍聖誕市集」",
+      "href": null,
+      "image": null,
+      "time": "12/18–20 12:00–21:00（見上）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "銅鑼灣聖誕精靈市集",
+      "href": null,
+      "image": {
+        "src": "assets/card-ww-cwb.jpg",
+        "alt": "銅鑼灣聖誕精靈市集"
+      },
+      "time": "12/18–20 12:00–21:00（見上）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": true
+    },
+    {
+      "title": "西九聖誕市集",
+      "href": null,
+      "image": {
+        "src": "assets/feat-03-westk.jpg",
+        "alt": "西九聖誕市集"
+      },
+      "time": "12/18–23 14:00–21:00（見上）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "中港城 × Start from Zero 車尾箱聖誕市集",
+      "href": "https://timable.com/hk/zh/event/6acc6a169bb0baabc375eaeb/",
+      "image": null,
+      "time": "12/11–13、19–20、24–27 六日 14:00–20:00",
+      "place": "海豚池平台花園及 2 樓",
+      "fee": null,
+      "intro": "逾 100 個品牌，寵物友善；有美食小木屋同戶外音樂派對。品牌數目報道有寫逾 100 個、亦有寫逾 200 個。",
+      "stamp": false
+    },
+    {
+      "title": "奧海城「暖笠笠可可市集」",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": {
+        "src": "assets/card-teddy-lulu.jpg",
+        "alt": "奧海城「暖笠笠可可市集」"
+      },
+      "time": "12/11–13、18–20、24–27 週末 12:00–21:00",
+      "place": "OC Commons",
+      "fee": null,
+      "intro": "近 120 個品牌、20 米聖誕樹。",
+      "stamp": false
+    },
+    {
+      "title": "AIRSIDE 聖誕市集／Pixar 聖誕遊樂園",
+      "href": "https://www.airside.com.hk/zh-hk/happenings/airside-christmas-market",
+      "image": {
+        "src": "assets/card-pixar.jpg",
+        "alt": "AIRSIDE 聖誕市集／Pixar 聖誕遊樂園"
+      },
+      "time": "12/11–13、18–20、24–27、31、1/1–3 12:00–20:00",
+      "place": "地下露天廣場",
+      "fee": null,
+      "intro": "本週末六、日 15:30–16:00、16:30–17:00 有本地唱作歌手現場演出；六、日有面部彩繪（即場購票）。",
+      "stamp": false
+    },
+    {
+      "title": "西沙 GO PARK「SFZ 聖誕人寵市集」",
+      "href": "https://timable.com/hk/zh/event/6b0ea34fc9d60019571ef5d9/SFZ%E8%81%96%E8%AA%95%E4%BA%BA%E5%AF%B5%E5%B8%82%E9%9B%86-2026",
+      "image": null,
+      "time": "12/18–20、24–27 12:00–20:00",
+      "place": "地下中央廣場",
+      "fee": null,
+      "intro": "逾 25 個本地品牌，寵物友善。",
+      "stamp": false
+    },
+    {
+      "title": "科學園「聖誕．萌寵 Tech 市集」",
+      "href": "https://www.hkstp.org/zh-hk/park-life/news-and-events/events/christmas-2026",
+      "image": null,
+      "time": "12W 寵物科技市集 12/19–20 14:00–18:00（12W 地下大堂）；1E 美食手作市集 12/16–26 11:30–18:30（1E 地下）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "淺水灣影灣園聖誕市集",
+      "href": "https://www.therepulsebay.com/zh/special-offers/arcade/festive-christmas-market-2026",
+      "image": null,
+      "time": "12/12、13、19、20 11:00–18:00",
+      "place": "棕櫚庭",
+      "fee": null,
+      "intro": "9 米聖誕樹。",
+      "stamp": false
+    },
+    {
+      "title": "JCCAC × LIFE MART《聖誕手作發現號》",
+      "href": "https://www.art-mate.net/doc/102332",
+      "image": null,
+      "time": "12/19–20 13:00–19:00",
+      "place": "石硤尾 JCCAC 中央庭園、L0／L1 藝廊及二樓平台",
+      "fee": null,
+      "intro": "手作攤檔、扭蛋區、開放工作室導賞。",
+      "stamp": false
+    },
+    {
+      "title": "南豐紗廠 Urban Flea「Old But Gold」聖誕市集",
+      "href": "https://timable.com/hk/zh/event/6b1b818e97b27dea6c47b896/UrbanFlea-Old-But-Gold-%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86-2026",
+      "image": null,
+      "time": "12/19–27 逢五至日 12:00–20:00",
+      "place": null,
+      "fee": null,
+      "intro": "本地創作者同收藏家跳蚤市集。",
+      "stamp": false
+    },
+    {
+      "title": "荃灣 8咪半「小豆星人」Winter Wonderland 聖誕市集",
+      "href": "https://konggokhk.com/eight_and_a_half_mall_winter_wonderland_christmas_2026/",
+      "image": null,
+      "time": "12/19–20、24–27 12:00–20:00",
+      "place": "1 樓",
+      "fee": null,
+      "intro": "約 15–20 個本地攤位；12/19、20 12:00–14:00 追蹤商場社交平台可免費領雪糕券。",
+      "stamp": false
+    },
+    {
+      "title": "銅鑼灣 wwwtc mall「冬日啡常甜市集」",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "12/18–20 12:00–21:00",
+      "place": "地下",
+      "fee": null,
+      "intro": "咖啡甜品市集；六 18:30–20:30 5 樓維港空中花園有黃淑蔓、DJ Delta T 音樂祭（消費換入場證）。",
+      "stamp": false
+    },
+    {
+      "title": "啟德天璽．天 Mall「聖誕星光市集」",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "12/11–13、18–20、24–27、31–1/3 12:00–20:00",
+      "place": null,
+      "fee": null,
+      "intro": "B1。",
+      "stamp": false
+    },
+    {
+      "title": "鑽石山荷里活廣場「聖誕老人預備班市集」",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "12/11–13、18–20 12:00–20:00",
+      "place": "1 樓明星廣場",
+      "fee": null,
+      "intro": "逾 40 個手作攤位。",
+      "stamp": false
+    },
+    {
+      "title": "荃灣荃新天地「聖誕不收斂：熱量倒數市集」",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "12/18–27 12:00–20:00",
+      "place": "1 期花園廣場",
+      "fee": null,
+      "intro": "17 個甜點烘焙品牌。",
+      "stamp": false
+    },
+    {
+      "title": "荃灣廣場「聖誕白雪雪美食及好物市集」",
+      "href": "https://timable.com/hk/zh/event/6b1a5eefe6f009cf4a726b71/MiniMakers%E5%85%92%E7%AB%A5%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86-2026",
+      "image": null,
+      "time": "12/15–1/3 11:00–21:00",
+      "place": null,
+      "fee": null,
+      "intro": "L1 長廊；L2 週末另有 MiniMakers 兒童聖誕市集同 MAMASMART 聖誕手作市集。",
+      "stamp": false
+    },
+    {
+      "title": "黃金海岸 × LOCOLOCO「Santa's 快樂好物市集」",
+      "href": "https://www.locoloco.com.hk/",
+      "image": {
+        "src": "assets/card-goldcoast.jpg",
+        "alt": "黃金海岸 × LOCOLOCO「Santa's 快樂好物市集」"
+      },
+      "time": "12/19–20 12:00–20:00",
+      "place": "商場中庭",
+      "fee": null,
+      "intro": "日 15:00–17:00 有現場音樂。",
+      "stamp": false
+    },
+    {
+      "title": "北角匯「好芝味」市集",
+      "href": "https://timable.com/hk/zh/event/6b113c33c9d600195745af40/%E5%A5%BD%E8%8A%9D%E5%91%B3%E5%B8%82%E9%9B%86-%E5%8C%97%E8%A7%92%E5%8C%AF",
+      "image": null,
+      "time": "12/19–20 等週末 13:00–20:00",
+      "place": "一期地下長廊",
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "葵興 life@KCC「Merry SHEEPmas 萌羊尋寶市集」",
+      "href": "https://www.lifekcc.com/shk_promotion/lifekcc-%e8%90%8c%e7%be%8a%e6%8a%b1%e6%8a%b1%e9%81%8e%e8%81%96%e8%aa%95/",
+      "image": null,
+      "time": "11/21–12/20 逢六、日 12:00–19:00",
+      "place": "3 樓",
+      "fee": null,
+      "intro": "本週末係最後一個週末。",
+      "stamp": false
+    },
+    {
+      "title": "MegaBox 小小檔主親子聖誕市集",
+      "href": "https://www.megabox.com.hk/monthly_highlight.php?id=1207&lang=tchi&mid=7&type=5",
+      "image": {
+        "src": "assets/card-megabox.jpg",
+        "alt": "MegaBox 小小檔主親子聖誕市集"
+      },
+      "time": "12/19–20 12:00–19:00",
+      "place": "L9",
+      "fee": null,
+      "intro": "第三個亦係最後一個週末；攤位遊戲代幣要消費／積分換",
+      "stamp": true
+    },
+    {
+      "title": "將軍澳 Ocean PopWalk「聖誕星願市集」",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "12/19–20、25–27 13:00–20:00",
+      "place": null,
+      "fee": null,
+      "intro": "彩虹長廊。",
+      "stamp": false
+    },
+    {
+      "title": "粉嶺聯和趁墟「青年創業市集」",
+      "href": "https://timable.com/hk/zh/event/6b1ba757e6f009cf4a76c8b4/",
+      "image": null,
+      "time": "12/19–20 12:00–18:00",
+      "place": "聯和市場",
+      "fee": null,
+      "intro": "手作攤檔、沙畫蠟燭工作坊（$40）、懷舊小食。",
+      "stamp": false
+    },
+    {
+      "title": "新城市廣場 Merry Berry 聖誕市集",
+      "href": "https://www.newtownplaza.com.hk/zh-hant/%E7%B2%BE%E5%BD%A9%E6%B4%BB%E5%8B%95/merry-berry-%e8%81%96%e8%aa%95%e5%b8%82%e9%9b%86/",
+      "image": {
+        "src": "assets/card-ntp.jpg",
+        "alt": "新城市廣場 Merry Berry 聖誕市集"
+      },
+      "time": "12/7–1/3 每日 11:00–21:00",
+      "place": "一期 1 樓東翼",
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "K11 Art Mall「Winter Bliss」冬日暖意週末市集",
+      "href": "https://hk.k11.com/zh-hk/happenings/winter-bliss-weekend-market-popup/",
+      "image": {
+        "src": "assets/card-k11-gold.jpg",
+        "alt": "K11 Art Mall「Winter Bliss」冬日暖意週末市集"
+      },
+      "time": "12/5–2/28 逢六、日及公眾假期",
+      "place": "1 樓及 2 樓",
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "屯門卓爾廣場 LolliPopi「甜蜜烘焙聖誕」市集",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "至 1/3 11:30–20:30",
+      "place": "地下中庭",
+      "fee": null,
+      "intro": "屯門市廣場 HKSelect「曲奇．芝麻美食市集」12/17–1/3｜12:00–21:00｜1 期 1 樓中央廣場。",
+      "stamp": false
+    },
+    {
+      "title": "中環街市「聖誕牛仔市集」",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "12/6–18、12/20–1/3 12:00–20:00",
+      "place": null,
+      "fee": null,
+      "intro": "12/19（六）休息，只 日 有。",
+      "stamp": false
+    },
+    {
+      "title": "city'super 歐陸聖誕市集",
+      "href": null,
+      "image": null,
+      "time": "11/27–12/27 每日 10:00–22:00",
+      "place": "時代廣場地庫中庭",
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "樂齡科技博覽暨高峰會 2026",
+      "href": "https://www.gies.hk/zh-hk",
+      "image": null,
+      "time": "12/17–20 六 10:00–18:00、日 10:00–17:00",
+      "place": "會展 1A–C 館",
+      "fee": null,
+      "intro": "政府及社聯主辦，逾 270 個參展單位；報道指免費入場，可預先登記。",
+      "stamp": false
+    },
+    {
+      "title": "「生命之美」亞洲太平洋青少年優秀作品展暨廬峰 43 週年創作展",
+      "href": "https://www.hkcec.com/zh/event-calendar",
+      "image": null,
+      "time": "12/18–20",
+      "place": "會展",
+      "fee": null,
+      "intro": "公眾。",
+      "stamp": false
+    },
+    {
+      "title": "D2 Place《士哥經典球衣展》",
+      "href": "https://www.d2place.com/zh-HK/events/ALL",
+      "image": null,
+      "time": "12/17–20 一期 2 樓 THE SPACE；D2 Place 一期天台「Snow Much Fun」飄雪 12/19–20 16:00–20:00；LIFE MART 聖誕手作市集要 12/24–27",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "中環街市「冰藍牛仔聖誕」冬日夢幻溜冰場",
+      "href": "https://konggokhk.com/central-market-denim-frost-christmas-2026-ice-skating/",
+      "image": null,
+      "time": "12/9–1/3",
+      "place": "地下 OASIS",
+      "fee": "$78",
+      "intro": "單人平日 $68、假日 $78。",
+      "stamp": false
+    },
+    {
+      "title": "置地廣塲「告羅士打酒店．聖誕傳奇」",
+      "href": null,
+      "image": {
+        "src": "assets/card-ww-central.jpg",
+        "alt": "置地廣塲「告羅士打酒店．聖誕傳奇」"
+      },
+      "time": "11/20–1/3（沿用上期）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "ifc「Santa's Christmas Airways 聖誕夢幻航空」",
+      "href": null,
+      "image": {
+        "src": "assets/card-ifc.jpg",
+        "alt": "ifc「Santa's Christmas Airways 聖誕夢幻航空」"
+      },
+      "time": "11/20–1/1（沿用上期）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "太古廣場／星街「聖誕夜之夢」",
+      "href": null,
+      "image": {
+        "src": "assets/card-pacific-place.jpg",
+        "alt": "太古廣場／星街「聖誕夜之夢」"
+      },
+      "time": "11/13–1/3（沿用上期）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "太古城中心 Festival of Wonders",
+      "href": "https://www.cityplaza.com/zh-hk/whatshot/events/2026/festival-of-wonders",
+      "image": {
+        "src": "assets/card-cityplaza.jpg",
+        "alt": "太古城中心 Festival of Wonders"
+      },
+      "time": "11/12–1/3 週末 11:00–21:00",
+      "place": null,
+      "fee": null,
+      "intro": "KONGGOK 整理指 12/18–20 有冰上匯演，場次時間未核實。",
+      "stamp": false
+    },
+    {
+      "title": "新城市廣場「星願水晶殿」",
+      "href": "https://www.newtownplaza.com.hk/",
+      "image": {
+        "src": "assets/card-ntp.jpg",
+        "alt": "新城市廣場「星願水晶殿」"
+      },
+      "time": "11/25–1/3",
+      "place": null,
+      "fee": null,
+      "intro": "六、日 14:00–20:00 聖誕老人屋合照（消費滿 $300）。",
+      "stamp": false
+    },
+    {
+      "title": "海港城 LCX Pingu 聖誕冰 FUN 小鎮",
+      "href": "https://www.harbourcity.com.hk/tc/happening/pingu-x-lcx-pingus-noot-noot-christmas-village/",
+      "image": {
+        "src": "assets/card-harbour-pingu.jpg",
+        "alt": "海港城 LCX Pingu 聖誕冰 FUN 小鎮"
+      },
+      "time": "11/19–1/3 10:00–22:00",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": true
+    },
+    {
+      "title": "Mira Place「Groovy Christmas Town」",
+      "href": "https://www.miraplace.com.hk/tc/news/groovy-christmas-town-2026/",
+      "image": {
+        "src": "assets/card-mira.jpg",
+        "alt": "Mira Place「Groovy Christmas Town」"
+      },
+      "time": "11/10–1/3",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "朗豪坊 × Hello Kitty Bowtiful Christmas",
+      "href": null,
+      "image": null,
+      "time": "11/28–1/10（沿用上期）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "奧海城「Teddy LuLu 聖誕時光之旅」",
+      "href": "https://www.jetsotoday.com/olympian-city-lulu-20261220/",
+      "image": {
+        "src": "assets/card-teddy-lulu.jpg",
+        "alt": "奧海城「Teddy LuLu 聖誕時光之旅」"
+      },
+      "time": "11/14–1/3 11:00–21:00",
+      "place": null,
+      "fee": null,
+      "intro": "六、日 15:00–18:00 免費專業拍攝送 6R 相；日有見面會 14:30、15:30、16:30。",
+      "stamp": true
+    },
+    {
+      "title": "MegaBox「聖誕音樂館：璀璨聖誕之旅」",
+      "href": "https://www.megabox.com.hk/monthly_highlight.php?id=1207&lang=tchi&mid=7&type=5",
+      "image": {
+        "src": "assets/card-megabox.jpg",
+        "alt": "MegaBox「聖誕音樂館：璀璨聖誕之旅」"
+      },
+      "time": "11/23–1/3",
+      "place": null,
+      "fee": null,
+      "intro": "聖誕老人見面 12/19–20 14:00–15:00；報道指 12/19–20 16:30 有 SuperPark 聖誕巡遊。",
+      "stamp": false
+    },
+    {
+      "title": "K11 Art Mall 費列羅金莎水晶聖誕樹",
+      "href": "https://hk.k11.com/zh-hk/happenings/make-it-gold-this-christmas-with-ferrero-rocher-at-k11-art-mall",
+      "image": {
+        "src": "assets/card-k11-gold.jpg",
+        "alt": "K11 Art Mall 費列羅金莎水晶聖誕樹"
+      },
+      "time": "11/24–1/2",
+      "place": null,
+      "fee": null,
+      "intro": "六、日 14:00–18:00 免費朱古力試食；Jo Malone 格紋聖誕限定店 12/9–1/1。",
+      "stamp": false
+    },
+    {
+      "title": "K11 MUSEA「Muses of Christmas」",
+      "href": "https://www.k11musea.com/zh-hk/promotions/featured-promotions/muses-of-christmas-shop-enjoy-up-to-hk4650-spending-rewards-at-k11-musea/",
+      "image": null,
+      "time": null,
+      "place": null,
+      "fee": null,
+      "intro": "購物獎賞期 11/19–12/27。溜冰場：未能核實。上期整理「12/14 起」，但搵到嘅資料多數係 2022 年內容。",
+      "stamp": false
+    },
+    {
+      "title": "南豐紗廠「SOU・SOU 暖意聖誕」",
+      "href": null,
+      "image": null,
+      "time": "裝置至約 1/3（沿用上期）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "荃灣 8咪半「Winter Wonderland 歐陸冬日聖誕巡禮」",
+      "href": null,
+      "image": null,
+      "time": "裝置至 1/3；本週末有小豆星人市集（見上）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "合和商場「聖誕狂歡彈跳嘉年華」",
+      "href": null,
+      "image": null,
+      "time": "報道 11/30–1/7（沿用上期）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "YM² 裕民坊 × Kiztopia「聖誕築夢小鎮」",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "至 1/3 週末 11:00–21:00",
+      "place": null,
+      "fee": "$60",
+      "intro": "消費換入場證或購票（週末 $60）。",
+      "stamp": false
+    },
+    {
+      "title": "九龍塘又一城《COSMOS》BIGBANG 二十周年媒體展",
+      "href": null,
+      "image": null,
+      "time": "11/18–12/27（沿用上期）",
+      "place": null,
+      "fee": null,
+      "intro": null,
+      "stamp": false
+    },
+    {
+      "title": "香港迪士尼樂園「A Disney Christmas」魔雪奇緣世界冬日市集",
+      "href": "https://topick.hket.com/article/4238289/",
+      "image": null,
+      "time": "至 1/3",
+      "place": null,
+      "fee": null,
+      "intro": "要樂園門票。",
+      "stamp": false
+    }
+  ];
+
+  const SPRING = "transform 0.36s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.3s ease";
+  const FLY = "transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.24s ease-out";
+  const LOCK = 8;
+  const COMMIT = 82;
+  const FLICK_DIST = 36;
+  const FLICK_V = 0.45;
+
+  const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduce = motionMq.matches;
+  motionMq.addEventListener("change", function () { reduce = motionMq.matches; });
+
+  const stage = document.getElementById("stage");
+  const countEl = document.getElementById("count");
+  const liveEl = document.getElementById("live");
+
+  let cards = CARDS.slice();
+  let index = 0;
+  let origin = null;
+  let axis = null;
+  let drag = { x: 0, y: 0 };
+  let dragging = false;
+  let mouseActive = false;
+  let exiting = null;
+  let timer = 0;
+  let suppressClick = false;
+
+  function titleEl(card) {
+    const h2 = document.createElement("h2");
+    h2.className = "title";
+    h2.textContent = card.title;
+    return h2;
+  }
+
+  function metaRow(label, value) {
+    if (!value) return null;
+    const p = document.createElement("p");
+    p.className = "meta";
+    const k = document.createElement("span");
+    k.className = "k";
+    k.textContent = label;
+    p.append(k, document.createTextNode(value));
+    return p;
+  }
+
+  function fillFacts(parent, card) {
+    const time = metaRow("時間", card.time);
+    const place = metaRow("地點", card.place);
+    if (time) parent.appendChild(time);
+    if (place) parent.appendChild(place);
+    if (card.fee) {
+      const fee = document.createElement("p");
+      fee.className = "fee";
+      fee.textContent = "成人收費：" + card.fee;
+      parent.appendChild(fee);
+    }
+    if (card.intro) {
+      const intro = document.createElement("p");
+      intro.className = "intro";
+      intro.textContent = card.intro;
+      parent.appendChild(intro);
+    }
+    if (card.href) {
+      const link = document.createElement("a");
+      link.className = "go";
+      link.href = card.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.draggable = false;
+      link.textContent = "活動連結";
+      parent.appendChild(link);
+    }
+  }
+
+  function chevron(dir) {
+    const node = document.createElement("span");
+    node.className = "chev chev-" + dir;
+    node.setAttribute("aria-hidden", "true");
+    return node;
+  }
+
+  function buildCard(card, offset) {
+    const article = document.createElement("article");
+    article.className = "pcard";
+    article.dataset.offset = String(offset);
+    article.style.zIndex = String(30 - offset * 10);
+    if (offset !== 0) article.setAttribute("aria-hidden", "true");
+
+    const media = document.createElement("div");
+    media.className = "media" + (card.image ? "" : " is-empty");
+    if (card.image) {
+      const img = document.createElement("img");
+      img.src = "../" + card.image.src;
+      img.alt = card.image.alt;
+      img.draggable = false;
+      img.referrerPolicy = "no-referrer";
+      media.appendChild(img);
+    }
+    article.appendChild(media);
+
+    const body = document.createElement("div");
+    body.className = "body";
+    body.appendChild(titleEl(card));
+    fillFacts(body, card);
+    article.appendChild(body);
+
+    const nextStamp = document.createElement("div");
+    nextStamp.className = "stamp stamp-next";
+    nextStamp.setAttribute("aria-hidden", "true");
+    nextStamp.append(document.createTextNode("下一張"), chevron("right"));
+    const prevStamp = document.createElement("div");
+    prevStamp.className = "stamp stamp-prev";
+    prevStamp.setAttribute("aria-hidden", "true");
+    prevStamp.append(chevron("left"), document.createTextNode("上一張"));
+    article.querySelectorAll("a").forEach(function (anchor) { anchor.draggable = false; });
+    article.append(nextStamp, prevStamp);
+    if (card.stamp && offset === 0) {
+      article.classList.add("has-seal");
+      const seal = document.createElement("div");
+      seal.className = "seal";
+      seal.textContent = "有蓋章!";
+      article.appendChild(seal);
+    }
+    return article;
+  }
+
+  function topCard() {
+    return stage.querySelector('.pcard[data-offset="0"]');
+  }
+
+  function pose(offset) {
+    const progress = exiting ? 1 : Math.min(1, Math.abs(drag.x) / 160);
+    if (offset === 0) {
+      if (exiting === "left") return { transform: "translate3d(-440px, 34px, 0) rotate(-24deg)", opacity: 0 };
+      if (exiting === "right") return { transform: "translate3d(440px, 34px, 0) rotate(24deg)", opacity: 0 };
+      const rot = drag.x * 0.065;
+      return { transform: "translate3d(" + drag.x + "px, " + drag.y + "px, 0) rotate(" + rot + "deg)", opacity: 1 };
+    }
+    if (offset === 1) {
+      const scale = 0.94 + progress * 0.06;
+      const y = 14 - progress * 14;
+      const rot = -2.2 + progress * 2.2;
+      return {
+        transform: "translate3d(0, " + y + "px, 0) scale(" + scale + ") rotate(" + rot + "deg)",
+        opacity: 0.86 + progress * 0.14
+      };
+    }
+    const scale = 0.88 + progress * 0.06;
+    const y = 28 - progress * 14;
+    const rot = 2.4 - progress * 0.2;
+    return {
+      transform: "translate3d(0, " + y + "px, 0) scale(" + scale + ") rotate(" + rot + "deg)",
+      opacity: 0.62 + progress * 0.24
+    };
+  }
+
+  function applyTransforms() {
+    stage.querySelectorAll(".pcard").forEach(function (el) {
+      const offset = Number(el.dataset.offset);
+      const p = pose(offset);
+      el.style.transform = p.transform;
+      el.style.opacity = String(p.opacity);
+      if (offset === 0) {
+        const show = dragging && !exiting;
+        const op = Math.min(1, Math.max(0, (Math.abs(drag.x) - 24) / 70));
+        el.querySelector(".stamp-next").style.opacity = show && drag.x < -24 ? String(op) : "0";
+        el.querySelector(".stamp-prev").style.opacity = show && drag.x > 24 ? String(op) : "0";
+        el.classList.toggle("is-dragging", dragging);
+      }
+    });
+  }
+
+  function armTransitions() {
+    stage.querySelectorAll(".pcard").forEach(function (el) {
+      el.style.transition = reduce ? "none" : (el.dataset.offset === "0" ? "none" : SPRING);
+    });
+  }
+
+  function render() {
+    const n = cards.length;
+    const depth = Math.min(3, n);
+    const frag = document.createDocumentFragment();
+    for (let offset = depth - 1; offset >= 0; offset--) {
+      frag.appendChild(buildCard(cards[(index + offset) % n], offset));
+    }
+    stage.replaceChildren(frag);
+    const top = topCard();
+    if (top) bindTop(top);
+    stage.querySelectorAll(".body").forEach(bindScrollFade);
+    countEl.textContent = (index + 1) + " / " + n;
+    const current = cards[index];
+    liveEl.textContent = current ? ((index + 1) + " / " + n + "，" + current.title) : "";
+    drag = { x: 0, y: 0 };
+    dragging = false;
+    stage.querySelectorAll(".pcard").forEach(function (el) { el.style.transition = "none"; });
+    applyTransforms();
+    if (!reduce) requestAnimationFrame(armTransitions);
+  }
+
+  function bindScrollFade(body) {
+    const update = function () {
+      const more = body.scrollHeight - body.clientHeight - body.scrollTop > 12;
+      body.classList.toggle("can-scroll", more);
+    };
+    body.addEventListener("scroll", update, { passive: true });
+    requestAnimationFrame(update);
+  }
+
+  function step(dir) {
+    const n = cards.length;
+    if (!n) return;
+    index = dir === "left" ? (index + 1) % n : (index - 1 + n) % n;
+    exiting = null;
+    render();
+  }
+
+  function fly(dir) {
+    if (exiting) return;
+    if (reduce) {
+      step(dir);
+      return;
+    }
+    exiting = dir;
+    dragging = false;
+    const top = topCard();
+    if (top) top.style.transition = FLY;
+    stage.querySelectorAll(".pcard").forEach(function (el) {
+      if (el.dataset.offset !== "0") el.style.transition = SPRING;
+    });
+    window.clearTimeout(timer);
+    requestAnimationFrame(applyTransforms);
+    timer = window.setTimeout(function () { step(dir); }, 260);
+  }
+
+  function springBack() {
+    dragging = false;
+    const top = topCard();
+    if (top && !reduce) top.style.transition = SPRING;
+    const back = { x: 0, y: 0 };
+    if (reduce) {
+      drag = back;
+      applyTransforms();
+      return;
+    }
+    requestAnimationFrame(function () {
+      if (origin || exiting) return;
+      drag = back;
+      applyTransforms();
+    });
+  }
+
+  function finishGesture() {
+    if (!origin) return;
+    const elapsed = Math.max(1, Date.now() - origin.time);
+    const speed = Math.abs(drag.x) / elapsed;
+    const horizontal = axis === "horizontal";
+    const commit = horizontal && (Math.abs(drag.x) > COMMIT || (Math.abs(drag.x) > FLICK_DIST && speed > FLICK_V));
+    const dir = drag.x < 0 ? "left" : "right";
+    if (horizontal) {
+      suppressClick = true;
+      window.setTimeout(function () { suppressClick = false; }, 500);
+    }
+    origin = null;
+    axis = null;
+    mouseActive = false;
+    if (commit) fly(dir);
+    else springBack();
+  }
+
+  function pointerDown(x, y) {
+    if (exiting || origin) return;
+    origin = { x: x, y: y, time: Date.now() };
+    axis = null;
+    drag = { x: 0, y: 0 };
+    dragging = false;
+    const top = topCard();
+    if (top) top.style.transition = "none";
+  }
+
+  function pointerMove(x, y, event) {
+    if (!origin || exiting) return;
+    const dx = x - origin.x;
+    const dy = y - origin.y;
+    if (!axis && (Math.abs(dx) > LOCK || Math.abs(dy) > LOCK)) {
+      axis = Math.abs(dx) >= Math.abs(dy) ? "horizontal" : "vertical";
+    }
+    if (axis !== "horizontal") return;
+    dragging = true;
+    if (event && event.cancelable) event.preventDefault();
+    drag = { x: dx, y: dy * 0.28 };
+    applyTransforms();
+  }
+
+  function bindTop(cardEl) {
+    cardEl.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) return;
+      pointerDown(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    cardEl.addEventListener("touchmove", function (e) {
+      if (!e.touches.length) return;
+      pointerMove(e.touches[0].clientX, e.touches[0].clientY, e);
+    }, { passive: false });
+    cardEl.addEventListener("touchend", finishGesture);
+    cardEl.addEventListener("touchcancel", finishGesture);
+    cardEl.addEventListener("mousedown", function (e) {
+      if (e.button !== 0 || exiting) return;
+      if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+      pointerDown(e.clientX, e.clientY);
+      mouseActive = true;
+      if (!e.target.closest("a")) e.preventDefault();
+    });
+  }
+
+  window.addEventListener("mousemove", function (e) {
+    if (!mouseActive) return;
+    pointerMove(e.clientX, e.clientY, e);
+  });
+  window.addEventListener("mouseup", function () {
+    if (!mouseActive) return;
+    finishGesture();
+  });
+  document.addEventListener("click", function (e) {
+    if (!suppressClick) return;
+    if (!e.target.closest(".pcard")) return;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.target.closest("input, textarea, select")) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      fly("right");
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      fly("left");
+    }
+  });
+
+  render();
+  </script>
+</body>
+</html>
