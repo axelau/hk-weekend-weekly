@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週末去邊好｜1/2 六–1/3 日 · 2026-12-28 出稿</title>
+<style>
+:root {
+    --bg: #fff;
+    --ink: #000;
+    --muted: #555;
+    --line: #000;
+    --soft: #f2f2f2;
+    --max: 1240px;
+    --gutter: 16px;
+    --body: 15px;
+    --entry-gap: calc(var(--body) * 4);
+    --pair-cols: 1fr 1fr;
+    --pair-col-gap: var(--gutter);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.5;
+    font-size: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ink); text-underline-offset: 2px; }
+  a:hover { opacity: 0.6; }
+
+  .masthead {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 36px 20px 0;
+  }
+  .home-link {
+    display: inline-block;
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .wordmark {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .period {
+    margin: 10px 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  hr.rule {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+  hr.section-rule {
+    border: 0;
+    border-top: 4px solid #000;
+    margin: var(--entry-gap) 0 8px;
+  }
+
+  nav.topline {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  nav.topline .inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.topline a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 18px 20px 0;
+  }
+
+  .sec-label {
+    margin: 14px 0 10px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .grid {
+    display: grid;
+    row-gap: calc(var(--entry-gap) / 2);
+    column-gap: var(--pair-col-gap);
+    align-items: start;
+  }
+  .grid-lead {
+    grid-template-columns: var(--pair-cols);
+    column-gap: var(--pair-col-gap);
+  }
+  .grid-lead .tile:first-child { grid-column: 1 / -1; }
+  .grid-cards {
+    grid-template-columns: var(--pair-cols);
+  }
+
+  .tile {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--soft);
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .tile-body {
+    margin-top: 0;
+    padding: 14px 16px;
+    background: transparent;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .tile-body-lead { padding: 22px 22px 24px; }
+
+  .tile-media {
+    position: relative;
+    overflow: hidden;
+    background: var(--soft);
+    border-radius: 0;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+  }
+  .grid-lead .tile:first-child .tile-media { aspect-ratio: 16 / 9; }
+  .tile-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+    transform: scale(1);
+    transition: transform 0.45s ease;
+  }
+  .tile:hover .tile-media img { transform: scale(1.06); }
+  @media (hover: none) {
+    .tile:hover .tile-media img { transform: scale(1); }
+  }
+
+  .feat-num {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  .lead-head .headline {
+    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .pill-free { background: #111; color: #fff; }
+  .pill-ticket { background: #fff; color: #111; border: 1px solid #111; }
+  .pill-mix { background: #f2f2f2; color: #111; border: 1px solid #111; }
+  .pill-report { background: #fff; color: #555; border: 1px solid #bbb; }
+
+  .headline {
+    margin: 0 0 6px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-size: 1.05rem;
+  }
+  .headline a { text-decoration: none; }
+  .when, .place {
+    margin: 0 0 4px;
+    font-size: 0.82rem;
+    color: #333;
+  }
+  .place { color: var(--muted); }
+  .why, .blurb, .aside, .note {
+    margin: 0 0 8px;
+    white-space: pre-line;
+  }
+  .why { font-size: 0.92rem; }
+  .blurb, .note, .aside {
+    font-size: 0.8rem;
+    color: #222;
+    line-height: 1.55;
+  }
+  .aside { color: #333; margin: 12px 0 0; }
+  .sources {
+    margin: 8px 0 0;
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+  .sources a { color: var(--muted); }
+
+  .check-box {
+    margin: 0 0 8px;
+    padding: 16px 18px 18px;
+    border: 1px solid #ddd;
+    background: #fafafa;
+  }
+  .check-box h2 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+  }
+  .check-box p {
+    margin: 0 0 8px;
+    font-size: 0.82rem;
+    color: #333;
+    line-height: 1.55;
+  }
+  .check-box p:last-child { margin-bottom: 0; }
+
+  .bottom-wrap {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .bottom-box {
+    border: 1px solid #111;
+    background: #fff;
+    padding: 14px 16px 16px;
+  }
+  .bottom-h {
+    margin: 0 0 10px;
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+  }
+  .bottom-intro {
+    margin: 0 0 10px;
+    font-size: 0.82rem;
+    color: #333;
+    line-height: 1.55;
+  }
+  .bottom-intro:last-child { margin-bottom: 0; }
+
+  footer.site {
+    max-width: var(--max);
+    margin: 28px auto 0;
+    padding: 14px 20px 48px;
+    border-top: 1px solid #ddd;
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+  footer.site p { margin: 0 0 8px; }
+  footer.site p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 700px) {
+    .grid-lead, .grid-cards { grid-template-columns: 1fr; }
+    .grid-lead .tile:first-child { grid-column: auto; }
+  }
+  @media (max-width: 600px) {
+    .masthead, nav.topline, .wrap, footer.site { padding-left: 14px; padding-right: 14px; }
+    .wordmark { font-size: 1.85rem; }
+    .tile-body-lead { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <a class="home-link" href="../">← 存檔首頁</a>
+    <h1 class="wordmark">週末去邊好</h1>
+    <p class="period">1/2 六–1/3 日 · 2026-12-28 出稿（香港時間）· Asia/Hong_Kong</p>
+  </header>
+  <hr class="rule">
+  <nav class="topline" aria-label="章節">
+    <div class="inner">
+      <a href="#holiday">紅日</a>
+      <a href="#foodfest">美食嘉年華</a>
+      <a href="#featured">最推五個</a>
+      <a href="#carnival">海濱／嘉年華</a>
+      <a href="#market">市集</a>
+      <a href="#mall">展覽／設計／商場</a>
+      <a href="#done">已完／未到</a>
+      <a href="cards/">啤牌模式</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <hr class="section-rule">
+    <p class="sec-label" id="holiday">紅日</p>
+    <section class="check-box" aria-labelledby="holiday">
+    <h2>紅日檢查</h2>
+    <p>呢個星期（12/28–1/3）除星期日外<strong>有額外公眾假期</strong>：<strong>2027/1/1（五）一月一日</strong>（<a href="https://www.gov.hk/tc/about/abouthk/holiday/2027.htm" target="_blank" rel="noopener noreferrer">GovHK 2027 公眾假期</a>）。週末本身 <strong>1/2（六）唔係紅日</strong>，<strong>1/3（日）係星期日</strong>。元旦正日 1/1 喺本週末之前，到星期六已經過咗。元旦相關、而 1/2–1/3 仍可去嘅：啟德 <a href="https://www.kaitaksportspark.com.hk/tc/events-tickets/merry-balloon-hong-kong-2026" target="_blank" rel="noopener noreferrer">Merry Balloon Park</a> 12/31–1/3 加開跨年場；中環冬日小鎮聖誕天地 <strong>1/2（六）仍延長至翌日 01:30</strong>，1/3 回復週末 11:00–23:30；尖沙咀冬日小鎮光影 <strong>1/2 延長至 01:00</strong>，1/3 回復 18:00–23:00；西九聖誕小鎮及市集、多個跨年市集（AIRSIDE、天璽．天、Ocean PopWalk 人寵市集、維園 V Mart、朗豪坊白紙市集、南豐紗廠新年市集、D·PARK SOHO MARKET 等）做到 <strong>1/3</strong>。好多場係 <strong>1/3 最後一日</strong>，包括銅鑼灣冬日小鎮、西九聖誕、香港地充氣嘉年華、Merry Balloon 加開場、置地聖誕市集。</p>
+    </section>
+    <hr class="section-rule">
+    <p class="sec-label" id="foodfest">大型戶外美食嘉年華</p>
+    <section class="check-box" aria-labelledby="foodfest">
+    <h2>大型戶外美食嘉年華檢查</h2>
+    <p>廠商會第13屆<a href="https://www.foodhk.com.hk/web/subpage.php?mid=110" target="_blank" rel="noopener noreferrer">香港美食嘉年華</a>（葵涌運動場）已於 <strong>2026/10/24–11/1</strong> 舉行並完結；官方頁仍列第13屆，未見 1 月初葵涌運動場有新一屆。廠商會大型戶外就係仍然舉行緊嘅第60屆<a href="https://www.hkbpe.com.hk/web/subpage.php?mid=341" target="_blank" rel="noopener noreferrer">工展會</a>（<strong>12/12–1/4</strong> 維園）：逾 900 個戶外攤位，有食品飲料、家鄉風味、美食廣場同 Chill 飲 Chill 食區；<strong>1/2、1/3 都係 11:00–21:00</strong>，1/4（一）先係最後一日。會展第24屆香港冬日美食節 <strong>12/24–28</strong>，今日 12/28 係最後一日，本週末冇；<a href="https://www.hkcec.com/zh/event-calendar" target="_blank" rel="noopener noreferrer">會展活動日曆</a> 喺 12/28 之後下一項係 1/11 起嘅業內展，<strong>1/2–1/3 未見公眾美食展或休閒展</strong>。本地漁農美食嘉年華 2027 報道為 <strong>1/8–10</strong> 旺角花墟公園，屬下一個週末，唔計入本週末（<a href="https://enjoyleisure.afcd.gov.hk/zh-HK/whats-on/winter-farmfest-2027" target="_blank" rel="noopener noreferrer">漁護署</a>／<a href="https://holidaysmart.io/hk/article/473828/" target="_blank" rel="noopener noreferrer">HolidaySmart 報道</a>）。亞洲國際博覽館 1/2 有 QWER 演唱會、1/3 有 MyGO!!!!! 演唱會，未見公眾美食展或休閒展覽（<a href="https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/" target="_blank" rel="noopener noreferrer">亞博活動頁</a>）。</p>
+    </section>
+    <hr class="section-rule">
+    <p class="sec-label" id="featured">最推五個</p>
+    <div class="grid grid-lead">
+<article class="tile tile-lg tile-lead">
+  <div class="tile-media"><img src="assets/feat-01-hkbpe.jpg" alt="維園第60屆工展會＋V Mart 維園市集" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body tile-body-lead">
+    <p class="feat-num">01</p>
+    <h3 class="headline">維園第60屆<a href="https://www.hkbpe.com.hk/web/subpage.php?mid=341" target="_blank" rel="noopener noreferrer">工展會</a>＋<a href="https://hkhandicraft.com/fair/detail/id/6RL0BxRp" target="_blank" rel="noopener noreferrer">V Mart 維園市集</a></h3>
+    <p class="why">工展會 12/12–1/4｜六、日 <strong>11:00–21:00</strong>（20:30 停止進場）｜銅鑼灣維多利亞公園｜<strong>$10</strong>，<strong>晚上 7 時後免費</strong>；1 米或以下小童、65 歲或以上長者及殘疾人士免費；現場只收電子支付。V Mart 維園市集 1/1–3｜12:00–21:00｜維園南亭廣場（市集情報：<a href="https://hkhandicraft.com/fair/detail/id/6RL0BxRp" target="_blank" rel="noopener noreferrer">香港手作街</a>）。今個週末係工展會完結前最後一個週末，1/4 星期一先收檔；廠商會戶外美食購物展，夜晚 7 點後免費，附近銅鑼灣冬日小鎮都係 1/3 最後一日，可以一次過行。</p>
+  </div>
+</article><article class="tile tile-sm">
+  <div class="tile-media"><img src="assets/feat-03-westk.jpg" alt="AIA呈獻：西九聖誕 2026＋「香港地」巨型充氣嘉年華" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+    <p class="feat-num">02</p>
+    <h3 class="headline"><a href="https://www.westk.hk/tc/event/westk-christmas-2026" target="_blank" rel="noopener noreferrer">AIA呈獻：西九聖誕 2026</a>＋<a href="https://www.discoverhongkong.com/tc/events/event.id91522.-%E9%A6%99%E6%B8%AF%E5%9C%B0-%E5%B7%A8%E5%9E%8B%E5%85%85%E6%B0%A3%E5%98%89%E5%B9%B4%E8%8F%AF.html" target="_blank" rel="noopener noreferrer">「香港地」巨型充氣嘉年華</a></h3>
+    <p class="why">西九聖誕 12/4–1/3｜藝術公園｜免費入場。聖誕小鎮（西草坪）六、日 <strong>12:00–23:00</strong>；聖誕市集（東草坪）<strong>1/1–3 14:00–21:00</strong>。充氣嘉年華 12/18–1/3｜大草坪｜09:15–23:00 分時段，每張票 90 分鐘｜標準價 <strong>$179</strong> 起，18 歲或以上黑夜彈跳派對 <strong>$199</strong>；陪同家長都要買票（<a href="https://konggokhk.com/hong_kong_bounce_fest_west_kowloon_2026/" target="_blank" rel="noopener noreferrer">KONGGOK 整理</a>）。兩邊都係 <strong>1/3 最後一日</strong>，海濱聖誕小鎮、市集同港式主題充氣樂園同一個藝術公園，週末尾聲值得專程去。</p>
+  </div>
+</article><article class="tile tile-sm tile-text">
+  <div class="tile-body">
+    <p class="feat-num">03</p>
+    <h3 class="headline">啟德 <a href="https://www.kaitaksportspark.com.hk/tc/events-tickets/merry-balloon-hong-kong-2026" target="_blank" rel="noopener noreferrer">Merry Balloon Park</a> 跨年加開場</h3>
+    <p class="why">加開 12/31–1/3｜<strong>14:00–21:00</strong>｜啟德體育園東營｜市集 120 分鐘門票 <strong>12 歲或以上 $60、3–11 歲 $40</strong>，80 厘米以下免費（唔包彈床及遊戲代幣；票價不包括顧客服務費）。原定 12/27 完，主辦加開四場到 1/3。錯過聖誕場可以補返，近 20 個 IP 巨型氣球、彈床、文創市集同美食；<strong>1/3 係加開場最後一日</strong>。</p>
+  </div>
+</article><article class="tile tile-sm">
+  <div class="tile-media"><img src="assets/card-ww-central.jpg" alt="冬日小鎮．中環＋置地聖誕市集＋友邦嘉年華" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+    <p class="feat-num">04</p>
+    <h3 class="headline"><a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html" target="_blank" rel="noopener noreferrer">冬日小鎮．中環</a>＋置地聖誕市集＋<a href="https://www.aiacarnival.com/zh-hant-hk" target="_blank" rel="noopener noreferrer">友邦嘉年華</a></h3>
+    <p class="why">冬日小鎮 11/18–1/5｜皇后像廣場｜免費。聖誕天地：<strong>六 1/2 11:00–翌日 01:30</strong>；<strong>日 1/3 11:00–23:30</strong>。光影：<strong>六 18:00–01:00</strong>；<strong>日 18:00–23:00</strong>（每 30 分鐘一次）。置地聖誕市集做到 <strong>1/3</strong>，六、日及公眾假期 12:00–22:00。友邦嘉年華 12/22–2/21｜中環海濱｜普通及高峰 11:00–23:00；官方列明普通時段門票 $105 起。報道指 1/2、1/3 屬普通日（<a href="https://holidaysmart.io/hk/article/473997/" target="_blank" rel="noopener noreferrer">HolidaySmart 報道</a>）。星期六夜晚仲可以留到深夜睇燈同光影，市集星期日就完；行去海濱就係友邦嘉年華。</p>
+  </div>
+</article><article class="tile tile-sm">
+  <div class="tile-media"><img src="assets/card-ww-cwb.jpg" alt="冬日小鎮．銅鑼灣" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+    <p class="feat-num">05</p>
+    <h3 class="headline"><a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-causeway-bay.html" target="_blank" rel="noopener noreferrer">冬日小鎮．銅鑼灣</a></h3>
+    <p class="why">11/27–<strong>1/3</strong>｜利園區｜光影 18:00–22:00；戶外精靈酒吧 17:30–22:00。聖誕市集只做到 12/27，本週末冇街頭精靈市集。<strong>1/3 最後一日</strong>，同維園工展會行得埋，夜晚睇利園區光影同精靈酒吧，作為銅鑼灣冬日小鎮收尾。</p>
+  </div>
+</article>
+    </div>
+    <p class="aside">順路亦值得去：D2 Place 飄雪 <strong>1/2–1/3 16:00–20:00</strong>；崇光啟德店飄雪 <strong>1/1–3</strong> 每日 15:00、16:00、17:00、18:00；荷里活廣場麵包超人粉絲見面會 <strong>1/1 及 1/3</strong> 14:00–17:00，即 <strong>日有、六冇</strong>；東港城巨大鳴人喵見面會 <strong>1/1–3</strong> 14:00–18:00。</p>
+    <hr class="section-rule">
+    <p class="sec-label" id="carnival">完整清單｜海濱／節慶／大型戶外</p>
+    <div class="grid grid-cards">
+<article class="tile event"><div class="tile-media"><img src="assets/feat-01-hkbpe.jpg" alt="第60屆工展會" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-mix">免費／要票</span></div>
+<h3 class="headline">第60屆<a href="https://www.hkbpe.com.hk/web/subpage.php?mid=341" target="_blank" rel="noopener noreferrer">工展會</a></h3>
+<p class="when">12/12–1/4</p>
+<p class="place">六、日 11:00–21:00（20:30 停止進場）</p>
+<p class="blurb">維園｜$10；晚上 7 時後免費（見上）</p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-ticket">要票</span></div>
+<h3 class="headline"><a href="https://www.aiacarnival.com/zh-hant-hk" target="_blank" rel="noopener noreferrer">友邦嘉年華</a></h3>
+<p class="when">12/22–2/21</p>
+<p class="place">中環海濱活動空間</p>
+<p class="blurb">官方：非高峰 12:00–22:00；普通及高峰 11:00–23:00。官方門票非高峰 $95 起、普通 $105 起、高峰 $115 起。報道指 1/2、1/3 屬普通日，網上成人連 10 枚代幣 $160、小童連 7 枚代幣 $105（<a href="https://holidaysmart.io/hk/article/473997/" target="_blank" rel="noopener noreferrer">HolidaySmart 報道</a>）。部分機動遊戲須完成安全檢查先開放，出發前睇官方最新安排</p>
+<p class="sources">來源：<a href="https://www.aiacarnival.com/zh-hant-hk" target="_blank" rel="noopener noreferrer">官方／活動頁</a>　報道／導覽：<a href="https://holidaysmart.io/hk/article/473997/" target="_blank" rel="noopener noreferrer">HolidaySmart 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-ww-central.jpg" alt="冬日小鎮．中環" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline"><a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html" target="_blank" rel="noopener noreferrer">冬日小鎮．中環</a></h3>
+<p class="when">11/18–1/5</p>
+<p class="place">皇后像廣場</p>
+<p class="blurb">免費；22 米聖誕樹 18:00 亮燈。六 1/2 延長至翌日 01:30；日 1/3 11:00–23:30（見上）</p>
+<p class="sources">來源：<a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-ww-cwb.jpg" alt="冬日小鎮．銅鑼灣" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<h3 class="headline"><a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-causeway-bay.html" target="_blank" rel="noopener noreferrer">冬日小鎮．銅鑼灣</a></h3>
+<p class="when">11/27–1/3</p>
+<p class="place">利園區</p>
+<p class="blurb">光影 18:00–22:00；精靈酒吧 17:30–22:00；街頭市集已於 12/27 結束</p>
+<p class="sources">來源：<a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-causeway-bay.html" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-ww-tst.jpg" alt="保誠保險香港冬日小鎮．尖沙咀" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline"><a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.html" target="_blank" rel="noopener noreferrer">保誠保險香港冬日小鎮．尖沙咀</a></h3>
+<p class="when">11/18–1/5</p>
+<p class="place">文化中心一帶海濱</p>
+<p class="blurb">光影 <strong>六 1/2 18:00–01:00</strong>；<strong>日 1/3 18:00–23:00</strong>。免費觀賞</p>
+<p class="sources">來源：<a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.html" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/feat-03-westk.jpg" alt="AIA呈獻：西九聖誕 2026" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline"><a href="https://www.westk.hk/tc/event/westk-christmas-2026" target="_blank" rel="noopener noreferrer">AIA呈獻：西九聖誕 2026</a></h3>
+<p class="when">至 1/3</p>
+<p class="place">藝術公園</p>
+<p class="blurb">免費。小鎮六、日 12:00–23:00；市集 1/1–3 14:00–21:00。工作坊：Momoji 寵物頸飾 <strong>1/1–2</strong>；LUSH 汽泡彈 <strong>1/3</strong></p>
+<p class="sources">來源：<a href="https://www.westk.hk/tc/event/westk-christmas-2026" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-ticket">要票</span></div>
+<h3 class="headline"><a href="https://www.discoverhongkong.com/tc/events/event.id91522.-%E9%A6%99%E6%B8%AF%E5%9C%B0-%E5%B7%A8%E5%9E%8B%E5%85%85%E6%B0%A3%E5%98%89%E5%B9%B4%E8%8F%AF.html" target="_blank" rel="noopener noreferrer">「香港地」巨型充氣嘉年華</a></h3>
+<p class="when">12/18–1/3</p>
+<p class="place">西九藝術公園大草坪</p>
+<p class="blurb">分時段｜$179 起（見上）</p>
+<p class="sources">來源：<a href="https://www.discoverhongkong.com/tc/events/event.id91522.-%E9%A6%99%E6%B8%AF%E5%9C%B0-%E5%B7%A8%E5%9E%8B%E5%85%85%E6%B0%A3%E5%98%89%E5%B9%B4%E8%8F%AF.html" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline"><a href="https://www.kaitaksportspark.com.hk/tc/events-tickets/merry-balloon-hong-kong-2026" target="_blank" rel="noopener noreferrer">啟德 Merry Balloon Park</a></h3>
+<p class="when">加開 12/31–1/3</p>
+<p class="place">14:00–21:00</p>
+<p class="blurb">東營｜要門票（見上）。氣球巡遊只限 12/27，本週末冇</p>
+<p class="sources">來源：<a href="https://www.kaitaksportspark.com.hk/tc/events-tickets/merry-balloon-hong-kong-2026" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline">利東街「Starry Presents」</h3>
+<p class="when">11/20–1/3</p>
+<p class="place">10:00–23:00，17:00 亮燈</p>
+<p class="blurb">灣仔利東街｜裝置免費睇。飄雪匯演據整理只列 12 月指定晚上，<strong>1/2–1/3 未確認有飄雪</strong>（<a href="https://konggokhk.com/lee_tung_avenue_starry_presents_christmas_2026/" target="_blank" rel="noopener noreferrer">KONGGOK 整理</a>）。12/31–1/3 中庭有基督教懷智服務處愛心禮物店 12:00–20:00</p>
+<p class="sources">報道／導覽：<a href="https://konggokhk.com/lee_tung_avenue_starry_presents_christmas_2026/" target="_blank" rel="noopener noreferrer">KONGGOK 整理</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-taikwun.jpg" alt="大館「馬會 x 大館 — 小心意 • 大眾樂 2026」" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline"><a href="https://www.taikwun.hk/zh/whats-on/detail/hkjc-x-tai-kwun-simple-gifts-of-joy-2026/1853" target="_blank" rel="noopener noreferrer">大館「馬會 x 大館 — 小心意 • 大眾樂 2026」</a></h3>
+<p class="when">12/1–1/3</p>
+<p class="place">08:00–23:00</p>
+<p class="blurb">大館｜免費。檢閱廣場 12 米聖誕樹及燈飾。玩轉大館馬戲季做到 <strong>1/1</strong>，本週末冇馬戲演出</p>
+<p class="sources">來源：<a href="https://www.taikwun.hk/zh/whats-on/detail/hkjc-x-tai-kwun-simple-gifts-of-joy-2026/1853" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">北角匯 × TomBonia「冬日泡泡聖誕樂園」</h3>
+<p class="when">至 1/13</p>
+<p class="place">10:00–22:00</p>
+<p class="blurb">二期對出北角海濱花園；一期地下好「芝」味市集見市集（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline"><a href="https://www.hkstp.org/zh-hk/park-life/news-and-events/events/christmas-2026" target="_blank" rel="noopener noreferrer">科學園「全萌巨星過聖誕 Furry Tech-mas！」</a></h3>
+<p class="when">12/16–1/3</p>
+<p class="place">寵物共享單車券換領至 1/3；巨型棋盤遊戲同萌寵市集已於 12/27 前結束</p>
+<p class="sources">來源：<a href="https://www.hkstp.org/zh-hk/park-life/news-and-events/events/christmas-2026" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">西沙 GO PARK《HAPPY GO RIDE 冬日歷險村》</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00</p>
+<p class="blurb">地面中央廣場等（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）。START FROM ZERO GO FUN 遊戲攤位週末及公眾假期 12:00–18:00，至 1/3，The Point 會員消費換遊戲卡（<a href="https://ma.to/event/start-from-zero-go-fun-games-02-jan-2027" target="_blank" rel="noopener noreferrer">MATO</a>）</p>
+<p class="sources">來源：<a href="https://ma.to/event/start-from-zero-go-fun-games-02-jan-2027" target="_blank" rel="noopener noreferrer">MATO</a>　報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">九龍灣建造業零碳天地「聖誕精靈村」</h3>
+<p class="when">至 1/3</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">建造業體驗工作坊 <strong>1/1、1/2、1/3</strong> 12:00–15:00、16:00–19:00（每節限 50 人）（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-ticket">要票</span></div>
+<h3 class="headline">馬灣挪亞方舟「職趣童萌派對」</h3>
+<p class="when">12/19–1/3 逢六、日及公眾假期 10:00–18:00</p>
+<p class="place">上一期報道成人 $198、小童及長者 $158；今次 iNews 確認日期至 1/3 逢六、日及公眾假期（<a href="https://inews.hket.com/article/4245520/" target="_blank" rel="noopener noreferrer">iNews 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://inews.hket.com/article/4245520/" target="_blank" rel="noopener noreferrer">iNews 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">將軍澳澳南海岸「冬日海岸浪漫聖誕慶典」</h3>
+<p class="when">至 1/3 逢六、日</p>
+<p class="place">11:00–22:00</p>
+<p class="blurb">Monterey Place 海濱（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline"><a href="https://www.hongkongdisneyland.com/zh-hk/hkdl/disney-christmas/" target="_blank" rel="noopener noreferrer">香港迪士尼樂園「A Disney Christmas」</a></h3>
+<p class="when">11/17–1/3</p>
+<p class="place">要樂園門票</p>
+<p class="blurb"><strong>1/3 最後一日</strong></p>
+<p class="sources">來源：<a href="https://www.hongkongdisneyland.com/zh-hk/hkdl/disney-christmas/" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-18-db-winter-wonderland.jpg" alt="愉景灣「意式冬日慶典 2026」" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">愉景灣「意式冬日慶典 2026」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00</p>
+<p class="blurb">愉景廣場、愉景北商場及 D&#x27;Deck（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">閃爍尖東耀香江 2026 及「提子 Bling Bling 星際漫遊」</h3>
+<p class="when">至 1/3</p>
+<p class="place">18:00–23:00</p>
+<p class="blurb">尖東麼地道至海濱長廊及百周年紀念花園（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">昂坪 360 × 黑白®「港味聖誕之旅」</h3>
+<p class="when">至 1/10</p>
+<p class="place">10:00–18:00</p>
+<p class="blurb">昂坪市集（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">香港國際機場聖誕裝置</h3>
+<p class="blurb">抵港層「聖誕飄雪國度」及雪地互動投影至 1/8；二號客運大樓「極光映雪聖誕小屋」至 1/4（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+    </div>
+    <hr class="section-rule">
+    <p class="sec-label" id="market">市集</p>
+    <div class="grid grid-cards">
+<article class="tile event"><div class="tile-media"><img src="assets/card-ww-central.jpg" alt="置地聖誕市集（冬日小鎮．中環）" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline">置地聖誕市集（冬日小鎮．中環）</h3>
+<p class="when">做到 1/3</p>
+<p class="place">六、日及公眾假期 12:00–22:00</p>
+<p class="blurb">皇后像廣場｜免費入場（<a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html" target="_blank" rel="noopener noreferrer">旅發局</a>）</p>
+<p class="sources">來源：<a href="https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html" target="_blank" rel="noopener noreferrer">旅發局</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/feat-03-westk.jpg" alt="西九聖誕市集" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline">西九聖誕市集</h3>
+<p class="when">1/1–3 14:00–21:00</p>
+<p class="place">藝術公園海濱東草坪</p>
+<p class="blurb">免費入場（<a href="https://www.westk.hk/tc/event/westk-christmas-2026" target="_blank" rel="noopener noreferrer">西九官方</a>）</p>
+<p class="sources">來源：<a href="https://www.westk.hk/tc/event/westk-christmas-2026" target="_blank" rel="noopener noreferrer">西九官方</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">中環街市「聖誕牛仔市集」</h3>
+<p class="when">12/20–1/3</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">1 樓及 2 樓（<a href="https://hkhandicraft.com/fair/detail/id/ekxJAMDN" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/ekxJAMDN" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">SOHO MARKET 1月生活市集＠D·PARK</h3>
+<p class="when">1/1–3</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">荃灣愉景新城 L2｜新年好生活主題手作及生活好物（<a href="https://timable.com/hk/en/event/6b1125a297f551eda8d0c5c6/SOHOMARKET-1%E6%9C%88%E7%94%9F%E6%B4%BB%E5%B8%82%E9%9B%86-2027" target="_blank" rel="noopener noreferrer">Timable</a>）</p>
+<p class="sources">報道／導覽：<a href="https://timable.com/hk/en/event/6b1125a297f551eda8d0c5c6/SOHOMARKET-1%E6%9C%88%E7%94%9F%E6%B4%BB%E5%B8%82%E9%9B%86-2027" target="_blank" rel="noopener noreferrer">Timable</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline">北角匯好「芝」味美食市集</h3>
+<p class="when">1/1–3</p>
+<p class="place">13:00–20:00</p>
+<p class="blurb">一期地下長廊｜免費（<a href="https://topick.hket.com/article/4244403/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4244403/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">我也愛你咖啡館「好物過冬・聖誕手作市集」（只限六 1/2）</h3>
+<p class="when">12/19–1/2</p>
+<p class="place">大埔藝術中心地下 G08</p>
+<p class="blurb">結束日列 18:00，每日開放時間未分開列明（<a href="https://hkhandicraft.com/fair/detail/id/ADANXJRN" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/ADANXJRN" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">上水廣場 LANDMARK NORTH X’MAS GIFT STREET</h3>
+<p class="when">12/29–1/3</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">2/F 中庭（<a href="https://hkhandicraft.com/fair/detail/id/Qk8WY5RJ" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/Qk8WY5RJ" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">維港聖誕市集＠中環 Anchor Plaza</h3>
+<p class="when">做到 2/14</p>
+<p class="place">本期 1/1–7</p>
+<p class="blurb">12:00–20:00｜中環 9 號碼頭對面（<a href="https://hkhandicraft.com/fair/detail/id/aDY059yd" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/aDY059yd" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">尖沙咀 The ONE Christmas Market</h3>
+<p class="when">12/28–1/3</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">L1 走廊（<a href="https://hkhandicraft.com/fair/detail/id/6RL01lRp" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/6RL01lRp" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">荃灣廣場「白雪雪美食及好物市集」</h3>
+<p class="when">12/28–1/3</p>
+<p class="place">11:30–21:00</p>
+<p class="blurb">L1 長廊（<a href="https://hkhandicraft.com/fair/detail/id/ARvZOvR5" target="_blank" rel="noopener noreferrer">香港手作街</a>；TOPick 寫 11:00–21:00，時間以現場為準）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/ARvZOvR5" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">屯門卓爾廣場 × LolliPopi「甜蜜烘焙聖誕」市集</h3>
+<p class="when">12/28–1/3 咖啡主題期</p>
+<p class="place">11:30–20:30</p>
+<p class="blurb">地下中庭（<a href="https://hkhandicraft.com/fair/detail/id/LyJVX7yq" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/LyJVX7yq" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">元朗 YOHO Mall Pick!Market</h3>
+<p class="when">12/28–1/3</p>
+<p class="place">12:00–21:00</p>
+<p class="blurb">YOHO MALL I L1 及 L2 走廊（<a href="https://hkhandicraft.com/fair/detail/id/0DGpgGRe" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/0DGpgGRe" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">新城市廣場 Merry Berry 聖誕市集</h3>
+<p class="when">12/28–1/3</p>
+<p class="place">11:00–21:00</p>
+<p class="blurb">一期 1 樓東翼（<a href="https://hkhandicraft.com/fair/detail/id/MyOY48Rm" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/MyOY48Rm" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">SOHO MARKET 聖誕跨年企劃＠AIRSIDE</h3>
+<p class="when">1/1–3</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">啟德 AIRSIDE 3/F 及 4/F｜烘焙及雪糕主題（<a href="https://hkhandicraft.com/fair/detail/id/Qk8W2ZRJ" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/Qk8W2ZRJ" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">天璽．天 Mall「聖誕星光市集」</h3>
+<p class="when">12/31–1/3</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">B1（<a href="https://hkhandicraft.com/fair/detail/id/VylKEdk0" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/VylKEdk0" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">皇室堡《幸福滋味・皇室堡甜品節》</h3>
+<p class="when">12/31–1/8</p>
+<p class="place">12:00–21:00</p>
+<p class="blurb">地下中庭｜約 16 個甜品品牌（<a href="https://hkhandicraft.com/fair/detail/id/5DdPdvD7" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/5DdPdvD7" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">Ocean PopWalk《毛孩出巡記！跨年人寵市集》</h3>
+<p class="when">1/1–3</p>
+<p class="place">13:00–20:00</p>
+<p class="blurb">將軍澳海天晉滙戶外彩虹跑道（<a href="https://hkhandicraft.com/fair/detail/id/7DN0lgkV" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/7DN0lgkV" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">SOHO MARKET New Year Market＠南豐紗廠</h3>
+<p class="when">1/1–3</p>
+<p class="place">12:00–19:00</p>
+<p class="blurb">荃灣南豐紗廠 1/F 走廊（<a href="https://hkhandicraft.com/fair/detail/id/QyrnNpy4" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/QyrnNpy4" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">V Mart 維園市集</h3>
+<p class="when">1/1–3</p>
+<p class="place">12:00–21:00</p>
+<p class="blurb">維園南亭廣場（<a href="https://hkhandicraft.com/fair/detail/id/6RL0BxRp" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/6RL0BxRp" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">白紙市集－朗豪坊一月市集</h3>
+<p class="when">1/1–3</p>
+<p class="place">12:00–21:00</p>
+<p class="blurb">旺角朗豪坊 L7–L12 長廊｜詳情頁寫尚未有社交帖，內容未確認（<a href="https://hkhandicraft.com/fair/detail/id/KkKgjzkW" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/KkKgjzkW" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">Figurecross The Lab Market＠德福廣場</h3>
+<p class="when">1/1–1/14</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">MCL 戲院平台入口樓層｜約五至十五檔（<a href="https://hkhandicraft.com/fair/detail/id/Lk7vBbRo" target="_blank" rel="noopener noreferrer">香港手作街</a>）</p>
+<p class="sources">來源：<a href="https://hkhandicraft.com/fair/detail/id/Lk7vBbRo" target="_blank" rel="noopener noreferrer">香港手作街</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">屯門市廣場「曲奇・芝麻美食市集」</h3>
+<p class="when">至 1/3</p>
+<p class="place">12:00–21:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">K11 Art Mall「Winter Bliss」冬日暖意週末市集</h3>
+<p class="when">12/5–2/28 逢六、日及公眾假期</p>
+<p class="place">1 樓及 2 樓</p>
+<p class="blurb">官方時間欄寫 12:00–12:00，實際時段未確認（<a href="https://hk.k11.com/zh-hk/happenings/winter-bliss-weekend-market-popup/" target="_blank" rel="noopener noreferrer">K11 官方</a>）</p>
+<p class="sources">來源：<a href="https://hk.k11.com/zh-hk/happenings/winter-bliss-weekend-market-popup/" target="_blank" rel="noopener noreferrer">K11 官方</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline"><a href="https://www.hkdesigncentre.org/tc/whats-on/Winter_Market/1388" target="_blank" rel="noopener noreferrer">DX 設計館「冬日市集：以設計傳遞愛意」</a></h3>
+<p class="when">11/19–1/18</p>
+<p class="place">09:00–19:00</p>
+<p class="blurb">深水埗 DX 設計館地下快閃館｜免費</p>
+<p class="sources">來源：<a href="https://www.hkdesigncentre.org/tc/whats-on/Winter_Market/1388" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">D2 Place Popup Shogun《新年願望…》</h3>
+<p class="when">1/1–3</p>
+<p class="place">一期 2 樓 THE SPACE</p>
+<p class="blurb">官方活動列表只見截斷名稱，時間及內容未確認（<a href="https://www.d2place.com/zh-HK/events/ALL" target="_blank" rel="noopener noreferrer">D2 Place 活動頁</a>）</p>
+<p class="sources">來源：<a href="https://www.d2place.com/zh-HK/events/ALL" target="_blank" rel="noopener noreferrer">D2 Place 活動頁</a></p>
+</div></article>
+    </div>
+    <hr class="section-rule">
+    <p class="sec-label" id="mall">展覽／設計／商場</p>
+    <div class="grid grid-cards">
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-ticket">要票</span></div>
+<h3 class="headline">《葬送的芙莉蓮特展》香港站</h3>
+<p class="when">11/24–1/3</p>
+<p class="place">週末及公眾假期 11:00–22:00，最後入場 21:00</p>
+<p class="blurb">旺角創興廣場 B2 INCUBASE Arena｜單人 $128、雙人 $228、優惠票 $108（<a href="https://konggokhk.com/frieren_hong_kong_exhibition_2026/" target="_blank" rel="noopener noreferrer">KONGGOK 整理</a>）</p>
+<p class="sources">報道／導覽：<a href="https://konggokhk.com/frieren_hong_kong_exhibition_2026/" target="_blank" rel="noopener noreferrer">KONGGOK 整理</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">MOKO「Chiikawa Clinic」吉伊卡哇診所主題店</h3>
+<p class="when">至 1/12</p>
+<p class="place">旺角 MOKO 2 樓 236 號舖</p>
+<p class="blurb">曾設 Klook 預約入場，本週末入場辦法未再核實（<a href="https://anihk.com/blogs/guides/hong-kong-anime-events" target="_blank" rel="noopener noreferrer">ANIHK</a>）</p>
+<p class="sources">來源：<a href="https://anihk.com/blogs/guides/hong-kong-anime-events" target="_blank" rel="noopener noreferrer">ANIHK</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-ticket">要票</span></div>
+<h3 class="headline">大館「安妮．伊姆霍夫：天鵝社」</h3>
+<p class="when">至 1/3</p>
+<p class="place">賽馬會藝方</p>
+<p class="blurb">標準票 $50、優惠票 $40（<a href="https://www.taikwun.hk/zh/programme" target="_blank" rel="noopener noreferrer">大館節目表</a>）</p>
+<p class="sources">來源：<a href="https://www.taikwun.hk/zh/programme" target="_blank" rel="noopener noreferrer">大館節目表</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-ticket">要票</span></div>
+<h3 class="headline">大館當代美術館家庭日（只限六 1/2）</h3>
+<p class="when">做到 1/2</p>
+<p class="place">$190，包含工作坊及一位成人和一位小孩展覽門票（<a href="https://www.taikwun.hk/zh/programme" target="_blank" rel="noopener noreferrer">大館節目表</a>）</p>
+<p class="sources">來源：<a href="https://www.taikwun.hk/zh/programme" target="_blank" rel="noopener noreferrer">大館節目表</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-free">免費</span></div>
+<h3 class="headline"><a href="https://www.hkdesigncentre.org/tc/whats-on/current-and-upcoming" target="_blank" rel="noopener noreferrer">DX 設計館展覽</a></h3>
+<p class="when">「DXGRAVITY 設計引力」、「香港設計生態」、「廢料即資源」等</p>
+<p class="place">11:00–19:00，星期二休館</p>
+<p class="blurb">免費</p>
+<p class="sources">來源：<a href="https://www.hkdesigncentre.org/tc/whats-on/current-and-upcoming" target="_blank" rel="noopener noreferrer">官方／活動頁</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">D2 Place「Snow Much Fun」</h3>
+<p class="when">至 1/3</p>
+<p class="place">一期天台花園 12:00–22:00</p>
+<p class="blurb">飄雪 <strong>1/2–1/3 16:00–20:00</strong>（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>／<a href="https://portal.sina.com.hk/lifestyle/v1paper/2026/12/03/2005939/" target="_blank" rel="noopener noreferrer">新浪香港報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a> · <a href="https://portal.sina.com.hk/lifestyle/v1paper/2026/12/03/2005939/" target="_blank" rel="noopener noreferrer">新浪香港報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-ticket">要票</span></div>
+<h3 class="headline">中環街市「冰藍牛仔聖誕」冬日夢幻溜冰場</h3>
+<p class="when">12/9–1/3</p>
+<p class="place">報道列 12:00–20:00</p>
+<p class="blurb">溜冰要票；另有 5.5 米巨貓裝置（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>／<a href="https://portal.sina.com.hk/lifestyle/v1paper/2026/12/03/2005938/" target="_blank" rel="noopener noreferrer">新浪香港報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a> · <a href="https://portal.sina.com.hk/lifestyle/v1paper/2026/12/03/2005938/" target="_blank" rel="noopener noreferrer">新浪香港報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-mix">免費／要票</span></div>
+<h3 class="headline">置地廣塲「告羅士打酒店．聖誕傳奇」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:30–19:30</p>
+<p class="blurb">告羅士打廣場免費；酒店互動區 12 歲或以上 $80（<a href="https://konggokhk.com/landmark_gloucester_hotel_christmas_2026/" target="_blank" rel="noopener noreferrer">KONGGOK 整理</a>）</p>
+<p class="sources">報道／導覽：<a href="https://konggokhk.com/landmark_gloucester_hotel_christmas_2026/" target="_blank" rel="noopener noreferrer">KONGGOK 整理</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-pacific-place.jpg" alt="太古廣場／星街「聖誕夜之夢」" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">太古廣場／星街「聖誕夜之夢」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-cityplaza.jpg" alt="太古城中心 Festival of Wonders" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">太古城中心 Festival of Wonders</h3>
+<p class="when">至 1/3</p>
+<p class="place">2 樓中庭及中橋（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">時代廣場「聖誕奇妙總部」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">希慎廣場 Dior Beauty「聖誕甜蜜夢工場」</h3>
+<p class="when">至 1/3</p>
+<p class="place">11:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">海港城「Christmas Togetherness」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00</p>
+<p class="blurb">海運大廈露天廣場 40 米長冬日火車站（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-harbour-pingu.jpg" alt="LCX Pingu 聖誕冰 FUN 小鎮" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">LCX Pingu 聖誕冰 FUN 小鎮</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-mira.jpg" alt="Mira Place「Groovy Christmas Town」" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">Mira Place「Groovy Christmas Town」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">iSQUARE MEWKY 奇幻聖誕裁縫店</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:30–22:30（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-k11-gold.jpg" alt="K11 Art Mall「Make it Gold」" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">K11 Art Mall「Make it Gold」</h3>
+<p class="when">至 <strong>1/2</strong></p>
+<p class="place">10:00–22:00</p>
+<p class="blurb">露天廣場｜<strong>只到六，日 1/3 已完</strong>（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">又一城《POKÉMON&#x27;s 30 YEARS OF JOY》</h3>
+<p class="when">至 1/3</p>
+<p class="place">11:00–21:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">朗豪坊 Hello Kitty Bowtiful Christmas</h3>
+<p class="when">至 1/10</p>
+<p class="place">10:30–22:30（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">MOKO 史迪仔薄荷朱古力慶典</h3>
+<p class="blurb">至 1/3（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-teddy-lulu.jpg" alt="奧海城「Teddy LuLu 聖誕時光之旅」" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">奧海城「Teddy LuLu 聖誕時光之旅」</h3>
+<p class="when">至 1/3</p>
+<p class="place">11:00–21:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">荷里活廣場麵包超人「冬日星際之旅」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00</p>
+<p class="blurb">粉絲見面會 <strong>1/1、1/3</strong> 14:00–17:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-megabox.jpg" alt="MegaBox「聖誕音樂館」" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">MegaBox「聖誕音樂館」</h3>
+<p class="blurb">至 1/3（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">崇光「Step Into Christmas Magic」</h3>
+<p class="when">至 1/3</p>
+<p class="place">啟德店飄雪 <strong>1/1–3</strong> 15:00、16:00、17:00、18:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">啟德雙子匯 GUNDAM x The Twins</h3>
+<p class="when">至 1/10</p>
+<p class="place">展區 10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">啟德雙子匯草間彌生官方展覽及期間限定店</h3>
+<p class="when">至 3/31</p>
+<p class="place">11:00–21:00</p>
+<p class="blurb">親子工作坊逢六、日及指定日子至 1/3 14:00–18:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-pixar.jpg" alt="AIRSIDE Pixar 聖誕奇趣之旅" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">AIRSIDE Pixar 聖誕奇趣之旅</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00</p>
+<p class="blurb">Pixar 聖誕遊樂園 12/31 及 1/1–3 12:00–20:00 地下露天廣場（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">天璽．天 Mall《PETIT FACTORY》</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">始創中心 DINDONG 聖誕魔幻夢樂園</h3>
+<p class="when">至 1/17</p>
+<p class="place">11:00–21:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">apm POP MART「Princesses&#x27; Christmas Club」</h3>
+<p class="when">至 1/3</p>
+<p class="place">11:00–23:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">YM² 裕民坊 Kiztopia「聖誕築夢小鎮」</h3>
+<p class="when">至 1/3</p>
+<p class="place">六、日及公眾假期 11:00–21:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">The ANGLE 聖誕玩具嘉年華（只限六 1/2）</h3>
+<p class="when">至 1/2</p>
+<p class="place">10:00–22:00</p>
+<p class="blurb"><strong>日 1/3 已完</strong>（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-ticket">要票</span></div>
+<h3 class="headline">合和商場「聖誕狂歡彈跳嘉年華」</h3>
+<p class="when">至 1/7</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">充氣區每節 20 分鐘 $60（會員 $50）或消費換領（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">THE SOUTHSIDE「Love Carries On」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">黃埔天地「小王子 The Rose Tale」</h3>
+<p class="when">至 1/3</p>
+<p class="place">亮燈 17:00–23:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-media"><img src="assets/card-ntp.jpg" alt="新城市廣場「星願水晶殿」" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">新城市廣場「星願水晶殿」</h3>
+<p class="blurb">至 1/3（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">PopCorn 姆明冬日暖心物語</h3>
+<p class="when">至 1/3</p>
+<p class="place">飄雪已列至 12/31，本週末未見列明飄雪（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">東港城 MegaHouse Festival</h3>
+<p class="when">至 1/10</p>
+<p class="place">11:00–21:00</p>
+<p class="blurb">巨大鳴人喵見面會 1/1–3 14:00–18:00；創意工作坊逢星期六，即 <strong>六 1/2</strong> 13:00–17:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">MCP 新都城 wiggle wiggle Magic Academy</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-ticket">要票</span></div>
+<h3 class="headline">將軍澳中心 Kiztopia「聖誕叢林大冒險」</h3>
+<p class="when">至 1/3</p>
+<p class="place">12:00–20:00</p>
+<p class="blurb">$28（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">The LOHAS 康城「聖誕奇妙寶藏屋」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">荃新天地 ART-ZOO 星願聖誕</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">D‧PARK「冬日飄雪小鎮」</h3>
+<p class="when">至 1/3</p>
+<p class="place">12:00–20:00，13:00–20:00 逢整點飄雪（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">荃灣廣場「零度冰雪樂園」</h3>
+<p class="when">至 1/3</p>
+<p class="place">玩雪設施週末及公眾假期 15:00–21:30（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">南豐紗廠「SOU・SOU 暖意聖誕」</h3>
+<p class="when">至 1/3</p>
+<p class="place">10:00–22:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">新都會廣場「冰藍樂園」</h3>
+<p class="when">至 1/3</p>
+<p class="place">打卡區 10:00–22:00；戶外滾軸溜冰場週末及公眾假期上一期報道為 15:00–22:10（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">上水廣場 Snoopy 聖誕夢幻小鎮</h3>
+<p class="blurb">至 1/5（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">HomeSquare「點亮聖誕家」</h3>
+<p class="when">至 1/4</p>
+<p class="place">11:00–21:00（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<div class="meta-row"><span class="pill pill-report">報道／導覽</span></div>
+<h3 class="headline">其他商場聖誕裝置（報道，做到 1/3）</h3>
+<p class="blurb">大埔超級城／元朗廣場 Ryan、華懋 Cover Cat、屯門市廣場芝麻街、圍方《復仇者聯盟 5》、千色匯薯蛋頭夫婦、青衣城燦子、德福 LINE FRIENDS、Mikiki LolliPopi、T.O.P 潮玩聖誕、西寶城及昇悅卡比胖拉、香港仔中心企鵝波波、The Pulse Chubby Xmas、8咪半歐陸冬日、life@KCC、黃金海岸聖誕快樂研究所、朗壹廣場、YOHO 抱抱「毛」限聖誕村、MOSTown、東薈城 SKIPPY、PopWalk 星願小鎮（<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a>）</p>
+<p class="sources">報道／導覽：<a href="https://topick.hket.com/article/4241386/" target="_blank" rel="noopener noreferrer">TOPick 報道</a></p>
+</div></article>
+<article class="tile event"><div class="tile-body">
+<h3 class="headline">亞博演唱會（唔屬休閒展覽）</h3>
+<p class="blurb">QWER 2nd TOUR 香港站 <strong>1/2</strong> 10 號展館；MyGO!!!!! 9th LIVE <strong>1/3</strong> 5、7 及 9 號展館。要演唱會門票，時間未在活動列表列明（<a href="https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/" target="_blank" rel="noopener noreferrer">亞博活動頁</a>）</p>
+<p class="sources">來源：<a href="https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/" target="_blank" rel="noopener noreferrer">亞博活動頁</a></p>
+</div></article>
+    </div>
+    <hr class="section-rule">
+    <p class="sec-label" id="done">已完／未到</p>
+    <div class="bottom-wrap" id="done-boxes">
+    <section class="bottom-box">
+      <h2 class="bottom-h">已完（唔好當本週末仲有）</h2>
+      <p class="bottom-intro">會展第24屆香港冬日美食節（12/24–28，今日 12/28 最後一日）、會展第24屆香港冬季購物節、第26屆香港家居潮流博覽（12/24–27）、中環海濱 ZA Bank 冬日聖誕市集、赤柱廣場海濱節拍聖誕市集、銅鑼灣聖誕精靈市集、中港城車尾箱聖誕市集、奧海城可可市集、D2 Place 聖誕手作市集（多為 12/27 最後一日）、愉景灣可可聖誕村（至 12/27）、ifc「聖誕中央客運大樓」、置富 Malls TETEUM、民坊 × 恆香（至 1/1）、大館玩轉大館馬戲季（12/11–1/1）、紅磡新海濱 Welcome HOM 水上裝置（報道至 12/31）；紅磡無人機及除夕場、維港跨年倒數煙花（12/31 深夜至 1/1 凌晨）、皇室堡 BUCKET MAN（至 12/29）；圓方 Steiff（至 12/27）；西九大華銀行水墨藝術節（至 12/27）、第13屆香港美食嘉年華（葵涌運動場，至 11/1）、亞博 Rainbow Gala 34（12/25–26）、Ocean PopWalk「除夕萌寵嘉年華」（報道為 12/31；人寵市集另外做到 1/3）</p>
+    </section>
+    <section class="bottom-box">
+      <h2 class="bottom-h">未到本週末</h2>
+      <p class="bottom-intro">本地漁農美食嘉年華 2027：1/8–10｜旺角花墟公園｜免費（<a href="https://holidaysmart.io/hk/article/473828/" target="_blank" rel="noopener noreferrer">HolidaySmart 報道</a>）；啟德 Get Set Go 2027：1/9–10｜10:00–18:00｜啟德體育園東營｜嘉年華免費（<a href="https://www.gostudy.hk/36279/" target="_blank" rel="noopener noreferrer">GOSTUDY 報道</a>）；工展會最後一日 1/4（一）11:00–20:00，唔屬本週末六、日；會展貿發局教育及職業博覽 1/21–24（公眾）；1/11–14 玩具展等屬業內；年宵市場約 1 月底至 2 月初，唔係本週末</p>
+    </section>
+    </div>
+  </main>
+  <footer class="site">
+    <p>出發前再對官方時間、天氣同入場安排。</p>
+    <p>週末去邊好 · 放假指導員 · Asia/Hong_Kong</p>
+  </footer>
+</body>
+</html>
